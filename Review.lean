@@ -16,3 +16,5 @@ example : ¬ ∃ g, Fits 1 2 g ∧ Fits 1 1 g := by
   norm_num at u
 example : form (metric 1 (Interval.fast 1 0)) 1 0 0 1 = 0 := by
   rw [vacuum]; norm_num
+
+#print axioms LeanMetric.LocalTensor.speedLimitEventually
