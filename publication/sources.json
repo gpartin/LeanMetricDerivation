@@ -1,0 +1,268 @@
+{
+  "project": "C19OpticalMetric",
+  "repository": "LeanMetricDerivation",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "patch": "00d515da05a29e3f9b8e05d3720d0b7d43cb09ef3e5d2b1e049948ec4d209dcf",
+  "modules": [
+    {
+      "file": "LeanPool/C19OpticalMetric/Attainment.lean",
+      "source": "LeanMetric/Attainment.lean",
+      "input": "c0ce89d168e3363a4979956174721e6c7b5eb38601eabcd4f67630722fb5bf16",
+      "output": "70d6793330499faccf87e51419e17df95305bbe50bb8adb3edf2b71f5e2f1b88",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Axial.lean",
+      "source": "LeanMetric/Axial.lean",
+      "input": "629b80b0d24811f7e65c5139eee500e04b53974e290e66422e29da8b1e608e12",
+      "output": "20e638ba3a47bc8787cb74ee4c00ab51047508814417fa7c15a39be7f0aa2ee7",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Branches.lean",
+      "source": "LeanMetric/Branches.lean",
+      "input": "a38fd062af783d36b002b9f1f275caaac29cd0f00fe477211b8b42c5a710966d",
+      "output": "222dc12cd25c4decf00e007b18b883d42826fd017ce99d26e9aa4beecbef88f2",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Clock.lean",
+      "source": "LeanMetric/Clock.lean",
+      "input": "b9c90eaca0a8b6ccbfa2be889f07963746449916f2c065643c524bae185f4ecb",
+      "output": "f0b37850e0a5dea6bf575553fa2ad1b577c49947723cad796331ca8f9e033464",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Dispersion.lean",
+      "source": "LeanMetric/Dispersion.lean",
+      "input": "6221b70e015ec6ee63d5df3830f110039102ee69083960175c4f9f1c88747d07",
+      "output": "7abb9df9776cff764f196ede36b39dbce6e9e09e17ff9932bad7a9bcf8f2079f",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Domain.lean",
+      "source": "LeanMetric/Domain.lean",
+      "input": "7d9e83e8ad6da6907e8b5cb67a093cf689a62e3bb0f73c28bd6165b641d12b0f",
+      "output": "4304a3c711fede9be14b78f2afde8434067807f7be0550021288e5386c9f71e8",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Evolution.lean",
+      "source": "LeanMetric/Evolution.lean",
+      "input": "a4595b76ff705fc5c375d649affe725457177838ee58a13c7889b3773b1c0b0a",
+      "output": "c949d058708cea4863c15a9b9656754e297cde70484c54b3bc621ff611d23413",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Force.lean",
+      "source": "LeanMetric/Force.lean",
+      "input": "05592efe91735e2568bb6903451c95f978669b6208c63ebf9adac2106dd9e598",
+      "output": "d2e7e905d92736450abd08988fd6d94f48c0bbb0bc8c818600cd78856b132b09",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Front.lean",
+      "source": "LeanMetric/Front.lean",
+      "input": "c7514e8c8df8464ae9a536765f50fd580ff8435abade9625f70effc0416cbf7b",
+      "output": "6b396967a27a8ed1da5a8a6a160d9ae2220082a61b157fed24cd91a4f19b7a04",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Frozen.lean",
+      "source": "LeanMetric/Frozen.lean",
+      "input": "aca7a2bc12ef61805a49fd2d117aa5d41f468526f094682da94153f178b6bd51",
+      "output": "2f0b5588ca148f5ca21b2af67afcda93235e590b56c04170b847a847e1a0a4df",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/GapTest.lean",
+      "source": "LeanMetric/GapTest.lean",
+      "input": "4d6bd8120f563856e0b47f20153394aafab626a22949b08f53045712b27f9bbb",
+      "output": "714b36077d5e2767b1e2cbc6c5672b08354d61c93f23992e1370c6b92eb7212b",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/History.lean",
+      "source": "LeanMetric/History.lean",
+      "input": "afb425f42a8c6340993a26cc4bc9b4c49192d2b3d36e7ac3c0cca700bb9bf8de",
+      "output": "5e380b83e440dfb9ab824163d5772a0ca4d600b5744029a0f224447edc745e6b",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Interval.lean",
+      "source": "LeanMetric/Interval.lean",
+      "input": "de8bc819f13df26ea833bfdb890ceacba60ca95ff44fefb9cd13c74fb537cc20",
+      "output": "6b1f992d49fdbb1ad9b934a8c698187332cc41ad6605be7f3af92f0fe0afe7ae",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Joint.lean",
+      "source": "LeanMetric/Joint.lean",
+      "input": "bad35c2df46f6d5afd675c20b41cda66c39de017317f8b1777f3944fe77a85b2",
+      "output": "abe3bb6d7c20f4aea90c67c7550b5b9fbf7d08136c380429cbbfbf8487700bc9",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/LocalTensor.lean",
+      "source": "LeanMetric/LocalTensor.lean",
+      "input": "9e8d7551a35cd03eaef6c9f485063b9d455bbe2473328bc63b5a393b7da58b51",
+      "output": "ac766bf000e25441a356781f83796590d9294a7c151c0f62b0f712f0f6c12142",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/MassSplit.lean",
+      "source": "LeanMetric/MassSplit.lean",
+      "input": "250f64354a29454bafed9697b3a2e05aea34245ed5e8095b84f9d9b15ae993ff",
+      "output": "40de6a2403d93bdbf89bb1018f83d659dcce8c6bfa6f496c087de69fab13d1a0",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Occupied.lean",
+      "source": "LeanMetric/Occupied.lean",
+      "input": "e432ea70b960428e3ffb4b299bb6a6658ed8f39c522d007168e8f513dafb7142",
+      "output": "111106096e02b4e5f8c72a7702a673b1ee290c25131480d3955753ccdb491d40",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Optical.lean",
+      "source": "LeanMetric/Optical.lean",
+      "input": "ec8ccab6c653def2f80a71632d2ea25814cae6d7984fd839a51aa278db1ffda9",
+      "output": "849760206617cd74a2970b114f86e6825c5ad7c7d7e1be8ef0abe20bfbca13f8",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/OpticalBridge.lean",
+      "source": "LeanMetric/OpticalBridge.lean",
+      "input": "73c33ee8a7ba5179c0810f73526152af8caaa93231bde41bce8a5e4d67baa45b",
+      "output": "7262ea1a7906fbd36bf2849cbd9679d28b60f3aba801f42d63ce7c930c0e50f2",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/OpticalMetric.lean",
+      "source": "LeanMetric/OpticalMetric.lean",
+      "input": "e2ecd17164a8415df34e2bf9c157bcffdcacffc48855797894e1d6b779c67e49",
+      "output": "be57057199d649c15004c0f29ee85190e3020e398e26347cd5bb3d508c2398f4",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Radar.lean",
+      "source": "LeanMetric/Radar.lean",
+      "input": "0a25b6a0acd7af568d5c65d7606dc8769b65380e6874c52b528dfaaa80283326",
+      "output": "b932e25f91e1c4ead950d7bdddc2f4e029d24e5ec4bbbdbe45b2de2cc6076131",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Ranging.lean",
+      "source": "LeanMetric/Ranging.lean",
+      "input": "ea26043b72a139a7f15c23273ede6fe4f9c15c7d6c117dba05aa4cf37593928e",
+      "output": "979671c111eb2cb45ec1e6cea4a9f378c5e2407666e58005d164dbff1c5bfbf6",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Rays.lean",
+      "source": "LeanMetric/Rays.lean",
+      "input": "f3adc1de5a3278a55c7aaf79dd731ebbc8740cb6183c96380c07a16eac82b3ab",
+      "output": "4673f0a4efe8ad8c5f1b37d1ebd087ff1d3decb7a692fb438874fa31f65bb9df",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Readout.lean",
+      "source": "LeanMetric/Readout.lean",
+      "input": "cc9843dc392ef999572dc86d8b9e6aa75dfed3bbfbefdd998e59ecd3e26a1f72",
+      "output": "14278519ceb5121055bd1e77cab444b86668f4d480a7a4f7191e34f07a01d2db",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Reference.lean",
+      "source": "LeanMetric/Reference.lean",
+      "input": "ac47d62ab8d81a371341becc8f205301da5c946bc9dd9f05c51e7cd832e446fe",
+      "output": "6d2729fee64a99df250f3e8f0ac9c4f1ea8c2b7540e75292ffbfd381c9f03396",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Refinement.lean",
+      "source": "LeanMetric/Refinement.lean",
+      "input": "05258f94921be2120f2713216624e817ff00d861ae57a1fa9716e16270f12f5b",
+      "output": "1d1ce96a18ec3770db2712e80be149ef1ed81efc22904c119746e02fcddea0d6",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Regulation.lean",
+      "source": "LeanMetric/Regulation.lean",
+      "input": "30aba560f469b4eb3d54ffe41d89fae7556ca2669ef2197e840cab1d4a11635e",
+      "output": "2c82987b8660974f0dbcc1e5b4da4fe7623a0078f54e88d58e5808f6ccf621bb",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Response.lean",
+      "source": "LeanMetric/Response.lean",
+      "input": "a67d2563c51a7fad79a478ba1746ffe992f5e449381ebfad856e63fff3a48197",
+      "output": "092b28f4fad12bcc41031e13a5aadef0b8adc1db113e96537a3b55e00ab18be8",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Rotation.lean",
+      "source": "LeanMetric/Rotation.lean",
+      "input": "fead68fce5727ac712d446f6514e5fcbe83efeacf639b426d0cdfcef32f9dac9",
+      "output": "23043c67127943ac104bbbe9a58df393873fe78b79704e38c1a2f9110d304f76",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Scaling.lean",
+      "source": "LeanMetric/Scaling.lean",
+      "input": "fbb944b74151ed270fd7596e40a59fb349aa1b6f21b59d752e49f8f99afd091a",
+      "output": "45c564bbd8ca1b67dbbbd12e465f74db5017b49f0f8e89b058b0b17022369e90",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Shared.lean",
+      "source": "LeanMetric/Shared.lean",
+      "input": "cc81de7faea9905050c6688f7af95623f332f060d5e01a95fd1c12bad22ed7e5",
+      "output": "b2e200a7d79397490ec52ed7b169981d07e4eb07498f29dcc16502df1cfead28",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Spatial.lean",
+      "source": "LeanMetric/Spatial.lean",
+      "input": "cc5ad776a1b1e0a6757932ce0859c3bb6c7cd25e2b414c22ab7523607afc55fd",
+      "output": "9e729c494fb37e88eb519d87597d53f9e81bb85a0c33da79b10e9c9a1b471713",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Symbolic.lean",
+      "source": "LeanMetric/Symbolic.lean",
+      "input": "ca2546cb9f53b8243d66ac57f05801c17f59feaa27574445c096c9dc43ea13ac",
+      "output": "1c4ba6eb8bb69db9b327671f5c651d8f4c6c6ecfa68bfadf2a244a745562e8ec",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Tangent.lean",
+      "source": "LeanMetric/Tangent.lean",
+      "input": "7fe7cd518b624561cd3489af3a7c71e18177e19b756b74fcf1190456edcee6b4",
+      "output": "bded3dc24b69e6975b8a44564df2fe8d671e91ff5bb5c58104317d47aa6c4686",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Transport.lean",
+      "source": "LeanMetric/Transport.lean",
+      "input": "c6cfa12396a6fd7e6a582b41002edf724ff47e5b87598becb6e4fa4d97539ccb",
+      "output": "26f4dbfd350864131a27e4bb1abc6df402e73eb882f9ad69e60290fc77bdfec1",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Variation.lean",
+      "source": "LeanMetric/Variation.lean",
+      "input": "b9a465d153184a9c6ad79ccfe815b4e052af3d21f13fabeecb1caf9e2da20323",
+      "output": "cb93ff01c9476cc89b95a6bf070cb7464ddb144dc147e32036932350770adee8",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19OpticalMetric/Wave.lean",
+      "source": "LeanMetric/Wave.lean",
+      "input": "43a7711b7986835006a96a205d43236b9a4150300987220e4e830a751ef0761e",
+      "output": "91bce2353e66d04bf4408aa537655b0d9f842b808b9b59028e2bd8950076e2a4",
+      "role": "proof"
+    }
+  ]
+}
