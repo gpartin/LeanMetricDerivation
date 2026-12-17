@@ -1,0 +1,2433 @@
+--- a/LeanPool/C19OpticalMetric/Attainment.lean
++++ b/LeanPool/C19OpticalMetric/Attainment.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,4 @@
+-public import LeanMetric.Joint
++
++public import LeanPool.C19OpticalMetric.Joint
++
++/-! # Approximating the two characteristic roots by rotating modes -/
+@@ -18,3 +34,4 @@
+-    ∀ᶠ n in atTop, ∃ u v : ℝ, 0 < t n*L n*u ∧ t n*L n*u < t n*L n*v ∧ |u-x| < ε ∧ |v-z| < ε ∧
+-      det (rotor (t n) A) (rotor (t n) B) r p (t n^2*L n) (t n*L n*u) = 0 ∧
+-      det (rotor (t n) A) (rotor (t n) B) r p (t n^2*L n) (t n*L n*v) = 0 := by
++    ∀ᶠ n in atTop, ∃ u v : ℝ, 0 < t n * L n * u ∧ t n * L n * u < t n * L n * v ∧
++      |u - x| < ε ∧ |v - z| < ε ∧
++      det (rotor (t n) A) (rotor (t n) B) r p (t n ^ 2 * L n) (t n * L n * u) = 0 ∧
++      det (rotor (t n) A) (rotor (t n) B) r p (t n ^ 2 * L n) (t n * L n * v) = 0 := by
+@@ -68,3 +85,3 @@
+-    Tendsto (fun n => shift (rotor (t n) M) (t n*raw19 (a n) i j k*w n)
+-      / ((t n)^2*(a n)^2)) atTop
+-      (𝓝 (12*(i^2+j^2+k^2)*(2*Real.sqrt M*Y))) := by
++    Tendsto (fun n => shift (rotor (t n) M) (t n * raw19 (a n) i j k * w n)
++      / ((t n) ^ 2 * (a n) ^ 2)) atTop
++      (𝓝 (12 * (i ^ 2 + j ^ 2 + k ^ 2) * (2 * Real.sqrt M * Y))) := by
+@@ -93,3 +110,3 @@
+-    (root : ∀ᶠ d in 𝓝 (0:ℝ), f d*f d-(u d+S d)*f d+S d = 0)
+-    (upper : 0 < 2*f 0-u 0-S 0)
+-    (change : 0 < du*f 0+dS*(f 0-1)) : 0 < df := by
++    (root : ∀ᶠ d in 𝓝 (0 : ℝ), f d * f d - (u d + S d) * f d + S d = 0)
++    (upper : 0 < 2 * f 0 - u 0 - S 0)
++    (change : 0 < du * f 0 + dS * (f 0 - 1)) : 0 < df := by
+--- a/LeanPool/C19OpticalMetric/Axial.lean
++++ b/LeanPool/C19OpticalMetric/Axial.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,4 @@
+-public import LeanMetric.Scaling
++
++public import LeanPool.C19OpticalMetric.Scaling
++
++/-! # Spatial multipliers for axial waves -/
+@@ -10,0 +27 @@
++/-- Phase multiplier for a C19 bond with axial displacement in {-1, 0, 1}. -/
+@@ -17,2 +34,2 @@
+-    (hf : ∀ i n, f (G.neighbor i n) = multiplier k (c19Coord 2 n)*f i) :
+-    Eigen G f (24*(1-Real.cos k)) := by
++    (hf : ∀ i n, f (G.neighbor i n) = multiplier k (c19Coord 2 n) * f i) :
++    Eigen G f (24 * (1 - Real.cos k)) := by
+@@ -32 +49 @@
+-    Tendsto (fun k => axial h k / k^2) (𝓝[>] 0) (𝓝 (12*h^2)) := by
++    Tendsto (fun k => axial h k / k ^ 2) (𝓝[>] 0) (𝓝 (12 * h ^ 2)) := by
+@@ -51,2 +68,2 @@
+-    ∃ c C : ℝ, 0 < c ∧ ∀ᶠ k in 𝓝[>] (0:ℝ), ∃ x z,
+-      c*k^2 < x ∧ x < z ∧ z < C*k^2 ∧
++    ∃ c C : ℝ, 0 < c ∧ ∀ᶠ k in 𝓝[>] (0 : ℝ), ∃ x z,
++      c * k ^ 2 < x ∧ x < z ∧ z < C * k ^ 2 ∧
+--- a/LeanPool/C19OpticalMetric/Branches.lean
++++ b/LeanPool/C19OpticalMetric/Branches.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,4 @@
+-public import LeanMetric.Dispersion
++
++public import LeanPool.C19OpticalMetric.Dispersion
++
++/-! # Nonzero coupled amplitudes at a determinant zero -/
+@@ -12,8 +28,4 @@
+-    (ha : a + star a = 2-(h:ℂ)^2*massA r p)
+-    (hb : b + star b = 2-(h:ℂ)^2*massB r p)
+-    (nz : h^2*L*mix r p ≠ 0) (e : det a b r p (h^2*L) x = 0) :
+-    ∃ U V : ℂ, U ≠ 0 ∧ V ≠ 0 ∧
+-      a * (circle x * U) = 2*U - star a * (star (circle x)*U) +
+-        (h:ℂ)^2 * (-(massA r p:ℂ)*U - L*((m11 p:ℂ)*U - mix r p*V)) ∧
+-      b * (circle x * V) = 2*V - star b * (star (circle x)*V) +
+-        (h:ℂ)^2 * (-(massB r p:ℂ)*V - L*((m22 r:ℂ)*V - mix r p*U)) := by
++    (ha : a + star a = 2 - (h : ℂ) ^ 2 * massA r p)
++    (hb : b + star b = 2 - (h : ℂ) ^ 2 * massB r p)
++    (nz : h ^ 2 * L * mix r p ≠ 0) (e : det a b r p (h ^ 2 * L) x = 0) :
++    ∃ U V : ℂ, U ≠ 0 ∧ V ≠ 0 ∧ CoupledRows a b U V r p x h L := by
+@@ -26 +38,3 @@
+-    Complex.ofReal_ne_zero.mpr nz, neg_ne_zero.mpr (Complex.ofReal_ne_zero.mpr nz'), ?_, ?_⟩
++    Complex.ofReal_ne_zero.mpr nz, neg_ne_zero.mpr (Complex.ofReal_ne_zero.mpr nz'), ?_⟩
++  unfold CoupledRows
++  constructor
+@@ -35 +49 @@
+-    (ht : 0 < t) (hy : 0 < y) (ha : t*m11 p < shift a y)
++    (ht : 0 < t) (hy : 0 < y) (ha : t * m11 p < shift a y)
+@@ -47,2 +61,2 @@
+-    simp [shift, m11]
+-    positivity
++    rw [show shift a 0 = 0 by simp [shift]]
++    exact mul_pos ht (by unfold m11; positivity)
+@@ -64 +78 @@
+-    ∀ᶠ y in 𝓝[>] (0:ℝ), ∀ᶠ t in 𝓝[>] (0:ℝ),
++    ∀ᶠ y in 𝓝[>] (0 : ℝ), ∀ᶠ t in 𝓝[>] (0 : ℝ),
+--- a/LeanPool/C19OpticalMetric/Clock.lean
++++ b/LeanPool/C19OpticalMetric/Clock.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,4 @@
+-public import LeanMetric.Response
++
++public import LeanPool.C19OpticalMetric.Response
++
++/-! # Aligned clock and matter backgrounds -/
+@@ -11 +27 @@
+-  ⟨fun i => ![v i,0,p i], fun i => ![u i,0,r i]⟩
++  ⟨fun i => ![v i, 0, p i], fun i => ![u i, 0, r i]⟩
+@@ -12,0 +29 @@
++/-- Combined spring and exterior-area energy on a directed C19 bond. -/
+@@ -27 +44 @@
+-def clock (r : ℝ) := r/19
++def clock (r : ℝ) := r / 19
+@@ -30 +47 @@
+-  unfold poly clock
++  unfold poly m11 m22 mix clock
+@@ -35 +52 @@
+-    (hb : poly r p b = 0) (hne : a ≠ b) : a*b = clock r ^ 2 := by
++    (hb : poly r p b = 0) (hne : a ≠ b) : a * b = clock r ^ 2 := by
+@@ -37,2 +54,2 @@
+-    unfold poly at ha hb
+-    unfold clock
++    rw [← determinant_clock r p]
++    unfold poly at ha hb ⊢
+@@ -43,2 +60,2 @@
+-theorem normalized (r p R P d : ℝ) (hR : R ≠ 0) (h : r = R*(1-d)) :
+-    poly r p 0 / poly R P 0 = (1-d)^2 := by
++theorem normalized (r p R P d : ℝ) (hR : R ≠ 0) (h : r = R * (1 - d)) :
++    poly r p 0 / poly R P 0 = (1 - d) ^ 2 := by
+@@ -52 +69 @@
+-    Tendsto (fun n => L n * (1-(1-d n)^2)) atTop (𝓝 (2*m)) := by
++    Tendsto (fun n => L n * (1 - (1 - d n) ^ 2)) atTop (𝓝 (2 * m)) := by
+@@ -64 +81 @@
+-    (h : ∀ᶠ d in 𝓝 (0:ℝ), a d * b d = (1-d)^2) : x+y = -2 := by
++    (h : ∀ᶠ d in 𝓝 (0 : ℝ), a d * b d = (1 - d) ^ 2) : x + y = -2 := by
+@@ -73 +90 @@
+-    (h : ∀ᶠ d in 𝓝 (0:ℝ), a d * b d = (1-d)^2) : False := by
++    (h : ∀ᶠ d in 𝓝 (0 : ℝ), a d * b d = (1 - d) ^ 2) : False := by
+--- a/LeanPool/C19OpticalMetric/Dispersion.lean
++++ b/LeanPool/C19OpticalMetric/Dispersion.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,4 @@
+-public import LeanMetric.Evolution
++
++public import LeanPool.C19OpticalMetric.Evolution
++
++/-! # Time shifts in the rotating frame -/
+@@ -11,0 +28 @@
++/-- Point on the complex unit circle at angle `x`. -/
+@@ -13 +30,3 @@
+-def shift (a : ℂ) (x : ℝ) := 2*(a.re*(1-Real.cos x) + a.im*Real.sin x)
++
++/-- Real temporal symbol obtained by subtracting the shifted carrier from the unshifted one. -/
++def shift (a : ℂ) (x : ℝ) := 2 * (a.re * (1 - Real.cos x) + a.im * Real.sin x)
+@@ -24,0 +44,11 @@
++/-- One step of a rotating field at phase increment `x`, with load `m`,
++diagonal coefficient `d`, and coupling coefficient `c`. -/
++def RotatingRow (a U V : ℂ) (x h L m d c : ℝ) : Prop :=
++  a * (circle x * U) = 2 * U - star a * (star (circle x) * U) +
++    (h : ℂ) ^ 2 * (-(m : ℂ) * U - L * ((d : ℂ) * U - c * V))
++
++/-- The regulator and matter rows at a common spatial eigenvalue and phase increment. -/
++def CoupledRows (a b U V : ℂ) (r p x h L : ℝ) : Prop :=
++  RotatingRow a U V x h L (massA r p) (m11 p) (mix r p) ∧
++    RotatingRow b V U x h L (massB r p) (m22 r) (mix r p)
++
+@@ -27,4 +57,4 @@
+-    (ha : a + star a = 2-(h:ℂ)^2*m) :
+-    (a * (circle x * U) = 2*U - star a * (star (circle x)*U) +
+-      (h:ℂ)^2 * (-(m:ℂ)*U - L*((d:ℂ)*U - c*V))) ↔
+-    ((shift a x - h^2*L*d : ℝ) : ℂ)*U + ((h^2*L*c : ℝ) : ℂ)*V = 0 := by
++    (ha : a + star a = 2 - (h : ℂ) ^ 2 * m) :
++    RotatingRow a U V x h L m d c ↔
++    ((shift a x - h ^ 2 * L * d : ℝ) : ℂ) * U + ((h ^ 2 * L * c : ℝ) : ℂ) * V = 0 := by
++  unfold RotatingRow
+@@ -38,0 +69 @@
++/-- Determinant of the two-field dispersion system at phase increment `x` and scale `t`. -/
+@@ -40 +71 @@
+-  (shift a x - t*m11 p)*(shift b x - t*m22 r) - (t*mix r p)^2
++  (shift a x - t * m11 p) * (shift b x - t * m22 r) - (t * mix r p) ^ 2
+@@ -43 +74 @@
+-    (e : (A:ℂ)*U + C*V = 0) (f : (B:ℂ)*V + C*U = 0) : A*B-C^2 = 0 := by
++    (e : (A : ℂ) * U + C * V = 0) (f : (B : ℂ) * V + C * U = 0) : A * B - C ^ 2 = 0 := by
+@@ -53,10 +84,6 @@
+-    (ha : a + star a = 2-(h:ℂ)^2*massA r p)
+-    (hb : b + star b = 2-(h:ℂ)^2*massB r p)
+-    (ne : U ≠ 0 ∨ V ≠ 0)
+-    (ea : a * (circle x * U) = 2*U - star a * (star (circle x)*U) +
+-      (h:ℂ)^2 * (-(massA r p:ℂ)*U - L*((m11 p:ℂ)*U - mix r p*V)))
+-    (eb : b * (circle x * V) = 2*V - star b * (star (circle x)*V) +
+-      (h:ℂ)^2 * (-(massB r p:ℂ)*V - L*((m22 r:ℂ)*V - mix r p*U))) :
+-    det a b r p (h^2*L) x = 0 :=
+-  eliminate _ _ _ U V ne ((row a U V x h L _ _ _ ha).mp ea)
+-    ((row b V U x h L _ _ _ hb).mp eb)
++    (ha : a + star a = 2 - (h : ℂ) ^ 2 * massA r p)
++    (hb : b + star b = 2 - (h : ℂ) ^ 2 * massB r p)
++    (ne : U ≠ 0 ∨ V ≠ 0) (rows : CoupledRows a b U V r p x h L) :
++    det a b r p (h ^ 2 * L) x = 0 :=
++  eliminate _ _ _ U V ne ((row a U V x h L _ _ _ ha).mp rows.1)
++    ((row b V U x h L _ _ _ hb).mp rows.2)
+@@ -65 +92 @@
+-    (hz : x 0 = 0) : HasDerivAt (fun k => shift a (x k)) (2*a.im*s) 0 := by
++    (hz : x 0 = 0) : HasDerivAt (fun k => shift a (x k)) (2 * a.im * s) 0 := by
+@@ -74 +101 @@
+-    (eq : ∀ᶠ k in 𝓝[>] (0:ℝ), det a b r p (t k) (x k) = 0) : s = 0 := by
++    (eq : ∀ᶠ k in 𝓝[>] (0 : ℝ), det a b r p (t k) (x k) = 0) : s = 0 := by
+@@ -92 +119,2 @@
+-def axial (h k : ℝ) := h^2 * (24 * (1-Real.cos k))
++/-- Axial C19 spatial symbol multiplied by the square of the time step `h`. -/
++def axial (h k : ℝ) := h ^ 2 * (24 * (1 - Real.cos k))
+@@ -96 +124 @@
+-    (eq : ∀ᶠ k in 𝓝[>] (0:ℝ), det a b r p (axial h k) (x k) = 0) : s = 0 := by
++    (eq : ∀ᶠ k in 𝓝[>] (0 : ℝ), det a b r p (axial h k) (x k) = 0) : s = 0 := by
+--- a/LeanPool/C19OpticalMetric/Domain.lean
++++ b/LeanPool/C19OpticalMetric/Domain.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,4 @@
+-public import LeanMetric.Front
++
++public import LeanPool.C19Core.C19Geometry
++
++/-! # Dependence on initial data inside a C19 neighborhood -/
+@@ -14,3 +30,3 @@
+-      (∀ j, clear i - 1 ≤ clear j → x (n+1) j = y (n+1) j) →
+-      x (n+2) i = y (n+2) i)
+-    (n : ℕ) (i : S) (safe : (n:ℤ) ≤ clear i) : x n i = y n i := by
++      (∀ j, clear i - 1 ≤ clear j → x (n + 1) j = y (n + 1) j) →
++      x (n + 2) i = y (n + 2) i)
++    (n : ℕ) (i : S) (safe : (n : ℤ) ≤ clear i) : x n i = y n i := by
+@@ -31,4 +47,4 @@
+-    (step : ∀ n i, 0 < clear i → x n i = y n i → x (n+1) i = y (n+1) i →
+-      (∀ d, x (n+1) (G.neighbor i d) = y (n+1) (G.neighbor i d)) →
+-      x (n+2) i = y (n+2) i)
+-    (n : ℕ) (i : S) (safe : (n:ℤ) ≤ clear i) : x n i = y n i := by
++    (step : ∀ n i, 0 < clear i → x n i = y n i → x (n + 1) i = y (n + 1) i →
++      (∀ d, x (n + 1) (G.neighbor i d) = y (n + 1) (G.neighbor i d)) →
++      x (n + 2) i = y (n + 2) i)
++    (n : ℕ) (i : S) (safe : (n : ℤ) ≤ clear i) : x n i = y n i := by
+@@ -45 +61 @@
+-    (∑ i, w i * ((a+u) - (inside i + motion i))) +
++    (∑ i, w i * ((a + u) - (inside i + motion i))) +
+@@ -47 +63 @@
+-      ∑ i, w i * ((a+u) - (outside i + motion i)) := by
++      ∑ i, w i * ((a + u) - (outside i + motion i)) := by
+--- a/LeanPool/C19OpticalMetric/Evolution.lean
++++ b/LeanPool/C19OpticalMetric/Evolution.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,4 @@
+-public import LeanMetric.Rotation
++
++public import LeanPool.C19OpticalMetric.Rotation
++
++/-! # Phase evolution on the aligned background -/
+@@ -9,0 +26 @@
++/-- Sitewise phase accumulated after `n` steps. -/
+@@ -11,0 +29 @@
++/-- Amplitude field multiplied by its accumulated phase at time layer `n`. -/
+@@ -17,2 +35,2 @@
+-    let c := phaseLayer a (n+1)
+-    let d := phaseLayer b (n+1)
++    let c := phaseLayer a (n + 1)
++    let d := phaseLayer b (n + 1)
+@@ -22,2 +40,2 @@
+-    star (c i)*out.chi i 0 = 2*u i-star (a i)*U i+(h:ℂ)^2*F.chi i 0 ∧
+-    star (d i)*out.psi i 0 = 2*v i-star (b i)*V i+(h:ℂ)^2*F.psi i 0 := by
++    star (c i) * out.chi i 0 = 2 * u i - star (a i) * U i + (h : ℂ) ^ 2 * F.chi i 0 ∧
++    star (d i) * out.psi i 0 = 2 * v i - star (b i) * V i + (h : ℂ) ^ 2 * F.psi i 0 := by
+@@ -38 +56 @@
+-  ∀ i, lap G f i = -(L:ℂ)*f i
++  ∀ i, lap G f i = -(L : ℂ) * f i
+@@ -41 +59 @@
+-    (z : ℂ) (i : S) : lap G (fun x => z*f x) i = -(L:ℂ)*(z*f i) := by
++    (z : ℂ) (i : S) : lap G (fun x => z * f x) i = -(L : ℂ) * (z * f i) := by
+@@ -48,3 +66,2 @@
+-def m11 (p : ℝ) := 1+p^2/361
+-def m22 (r : ℝ) := r^2/361
+-def mix (r p : ℝ) := p*r/361
++/-- Local load of the first field on an aligned background with zero transverse components. -/
++def massA (r p : ℝ) := loadR r p 0 0
+@@ -52 +69 @@
+-def massA (r p : ℝ) := loadR r p 0 0
++/-- Local load of the second field on an aligned background with zero transverse components. -/
+@@ -58,3 +75,3 @@
+-      (fun x => U*f x) (fun x => V*f x)
+-    F.chi i 0 = (-massA r p * U - L * (m11 p * U - mix r p * V))*f i ∧
+-    F.psi i 0 = (-massB r p * V - L * (m22 r * V - mix r p * U))*f i := by
++      (fun x => U * f x) (fun x => V * f x)
++    F.chi i 0 = (-massA r p * U - L * (m11 p * U - mix r p * V)) * f i ∧
++    F.psi i 0 = (-massB r p * V - L * (m22 r * V - mix r p * U)) * f i := by
+--- a/LeanPool/C19OpticalMetric/Force.lean
++++ b/LeanPool/C19OpticalMetric/Force.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,4 @@
+-public import LeanMetric.Spatial
++
++public import LeanPool.C19OpticalMetric.Spatial
++
++/-! # Transverse force on neighboring fields -/
+@@ -9,0 +26 @@
++/-- Force on the two fields in the longitudinal and transverse components retained by `fields`. -/
+@@ -14,4 +31,4 @@
+-  fields (fun i => lap G r i - j i * star (v i)/361 - A i*r i)
+-    (fun i => j i * star (u i)/361 - B i*p i)
+-    (fun i => lap G u i + j i * star (p i)/361 - A i*u i)
+-    (fun i => -j i * star (r i)/361 - B i*v i)
++  fields (fun i => lap G r i - j i * star (v i) / 361 - A i * r i)
++    (fun i => j i * star (u i) / 361 - B i * p i)
++    (fun i => lap G u i + j i * star (p i) / 361 - A i * u i)
++    (fun i => -j i * star (r i) / 361 - B i * v i)
+@@ -18,0 +36 @@
++/-- Negative real pairing of the force and a state variation, summed over lattice sites. -/
+@@ -22 +39,0 @@
+-set_option maxHeartbeats 800000 in
+--- a/LeanPool/C19OpticalMetric/Front.lean
++++ b/LeanPool/C19OpticalMetric/Front.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,4 @@
+-public import LeanMetric.Tangent
++
++public import LeanPool.C19OpticalMetric.Tangent
++
++/-! # Support of a disturbance after one update -/
+@@ -19 +35 @@
+-    lap G f i = 2*(c19Weight m:ℂ)*f (G.neighbor i m) := by
++    lap G f i = 2 * (c19Weight m : ℂ) * f (G.neighbor i m) := by
+@@ -61,2 +77,2 @@
+-    let s := step h G (r (n+1)) (p (n+1)) (u n) (v n) (u (n+1)) (v (n+1))
+-    u (n+2) i = s.chi i 0 ∧ v (n+2) i = s.psi i 0
++    let s := step h G (r (n + 1)) (p (n + 1)) (u n) (v n) (u (n + 1)) (v (n + 1))
++    u (n + 2) i = s.chi i 0 ∧ v (n + 2) i = s.psi i 0
+@@ -85,4 +101,4 @@
+-    (path : ∀ n, n < N → dist (x (n+1)) = n+1 ∧
+-      G.neighbor (x (n+1)) (m n) = x n ∧
+-      ∀ k, k ≠ m n → n+1 ≤ dist (G.neighbor (x (n+1)) k)) :
+-    ¬(u (N+1) (x N) = 0 ∧ v (N+1) (x N) = 0) := by
++    (path : ∀ n, n < N → dist (x (n + 1)) = n + 1 ∧
++      G.neighbor (x (n + 1)) (m n) = x n ∧
++      ∀ k, k ≠ m n → n + 1 ≤ dist (G.neighbor (x (n + 1)) k)) :
++    ¬(u (N + 1) (x N) = 0 ∧ v (N + 1) (x N) = 0) := by
+--- a/LeanPool/C19OpticalMetric/Frozen.lean
++++ b/LeanPool/C19OpticalMetric/Frozen.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,6 @@
+-public import LeanMetric.Domain
++
++public import Mathlib.Analysis.Calculus.Deriv.Mul
++public import Mathlib.Analysis.Calculus.Deriv.Pow
++public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
++
++/-! # Frozen spatial response of the C19 lattice -/
+@@ -12 +30 @@
+-  y*f^2/2 - (y*k+(1/2+p)*m)*f + m*k
++  y * f ^ 2 / 2 - (y * k + (1 / 2 + p) * m) * f + m * k
+@@ -13,0 +32 @@
++/-- Variation of the frozen characteristic polynomial with respect to its loads at fixed `f`. -/
+@@ -15 +34 @@
+-  dy*f^2/2 - (dy*k+y*dk+dp*m+(1/2+p)*dm)*f + dm*k+m*dk
++  dy * f ^ 2 / 2 - (dy * k + y * dk + dp * m + (1 / 2 + p) * dm) * f + dm * k + m * dk
+@@ -24 +43 @@
+-    (y a*f a-y a*k a-(1/2+p a)*m a)*df +
++    (y a * f a - y a * k a - (1 / 2 + p a) * m a) * df +
+@@ -39,5 +58,5 @@
+-    (light : ((1/2)*(2*k)-(1/2)*k-(1/2+0)*m)*u +
+-      fixedLoadTerm (1/2) 0 m k (2*k) (-φ) 0 φ 0 = 0)
+-    (matter : ((1/2)*(2*m)-(1/2)*k-(1/2+0)*m)*v +
+-      fixedLoadTerm (1/2) 0 m k (2*m) (-φ) 0 φ 0 = 0) :
+-    u = 0 ∧ v = 2*φ*(1+2*m) := by
++    (light : ((1 / 2) * (2 * k) - (1 / 2) * k - (1 / 2 + 0) * m) * u +
++      fixedLoadTerm (1 / 2) 0 m k (2 * k) (-φ) 0 φ 0 = 0)
++    (matter : ((1 / 2) * (2 * m) - (1 / 2) * k - (1 / 2 + 0) * m) * v +
++      fixedLoadTerm (1 / 2) 0 m k (2 * m) (-φ) 0 φ 0 = 0) :
++    u = 0 ∧ v = 2 * φ * (1 + 2 * m) := by
+@@ -59 +78 @@
+-    HasDerivAt (fun s => length s * q (w * rate s)) (h*q w+l*(w*v)) 0 := by
++    HasDerivAt (fun s => length s * q (w * rate s)) (h * q w + l * (w * v)) 0 := by
+@@ -71,2 +90,2 @@
+-    (indep : q₁*r₂-q₂*r₁ ≠ 0) (changed : d ≠ 0) :
+-    ¬ ∃ h l : ℝ, h*q₁+l*r₁ = 0 ∧ h*q₂+l*r₂ = 0 ∧ h*q₃+l*r₃ = d := by
++    (indep : q₁ * r₂ - q₂ * r₁ ≠ 0) (changed : d ≠ 0) :
++    ¬ ∃ h l : ℝ, h * q₁ + l * r₁ = 0 ∧ h * q₂ + l * r₂ = 0 ∧ h * q₃ + l * r₃ = d := by
+@@ -83,2 +102,2 @@
+-    (model : ∃ h l : ℝ, h*q₁+l*r₁ = d₁ ∧ h*q₂+l*r₂ = d₂ ∧ h*q₃+l*r₃ = d₃) :
+-    (q₁*r₂-q₂*r₁)*d₃ + (q₂*r₃-q₃*r₂)*d₁ + (q₃*r₁-q₁*r₃)*d₂ = 0 := by
++    (model : ∃ h l : ℝ, h * q₁ + l * r₁ = d₁ ∧ h * q₂ + l * r₂ = d₂ ∧ h * q₃ + l * r₃ = d₃) :
++    (q₁ * r₂ - q₂ * r₁) * d₃ + (q₂ * r₃ - q₃ * r₂) * d₁ + (q₃ * r₁ - q₁ * r₃) * d₂ = 0 := by
+@@ -91,2 +110,2 @@
+-    (shell : D * deriv (fun s => 24*(1-Real.cos (q s))/361) a + R = 0) :
+-    v = -361*R/(24*Real.sin (q a)*D) := by
++    (shell : D * deriv (fun s => 24 * (1 - Real.cos (q s)) / 361) a + R = 0) :
++    v = -361 * R / (24 * Real.sin (q a) * D) := by
+@@ -101 +120 @@
+-    Real.sin (t+2*x) = 2*Real.cos x*Real.sin (t+x) - Real.sin t := by
++    Real.sin (t + 2 * x) = 2 * Real.cos x * Real.sin (t + x) - Real.sin t := by
+--- a/LeanPool/C19OpticalMetric/GapTest.lean
++++ b/LeanPool/C19OpticalMetric/GapTest.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,4 @@
+-public import LeanMetric.Frozen
++
++public import LeanPool.C19OpticalMetric.Frozen
++public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
++
+@@ -3,0 +20,2 @@
++
++/-! # Compatibility tests at the vacuum matter gap -/
+@@ -8 +26 @@
+-theorem gapAngleBound : (Real.pi/3)*Real.cos (Real.pi/3) < Real.sin (Real.pi/3) := by
++theorem gapAngleBound : (Real.pi / 3) * Real.cos (Real.pi / 3) < Real.sin (Real.pi / 3) := by
+@@ -19,4 +37,4 @@
+-    (gap : l*(Real.pi/3)*Real.sin (Real.pi/3) = 1) :
+-    2*Real.sin (Real.pi/3) ≠
+-      2*h*Real.sin (Real.pi/3) +
+-        l*(Real.sin (Real.pi/3) + (Real.pi/3)*Real.cos (Real.pi/3)) := by
++    (gap : l * (Real.pi / 3) * Real.sin (Real.pi / 3) = 1) :
++    2 * Real.sin (Real.pi / 3) ≠
++      2 * h * Real.sin (Real.pi / 3) +
++        l * (Real.sin (Real.pi / 3) + (Real.pi / 3) * Real.cos (Real.pi / 3)) := by
+--- a/LeanPool/C19OpticalMetric/History.lean
++++ b/LeanPool/C19OpticalMetric/History.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,4 @@
+-public import LeanMetric.Evolution
++
++public import LeanPool.C19OpticalMetric.Evolution
++
++/-! # Aligned histories with rotating field phases -/
+@@ -9,0 +26 @@
++/-- Aligned history with a common first-field phase and site-dependent second-field phases. -/
+@@ -11 +28 @@
+-  fields (fun i => a^n*r i) (fun i => b i^n*p i) 0 0
++  fields (fun i => a ^ n * r i) (fun i => b i ^ n * p i) 0 0
+@@ -14,2 +31,3 @@
+-    (ha : a + star a = 2-(h:ℂ)^2*k) :
+-    a^(n+2)*r = 2*(a^(n+1)*r) - a^n*r + (h:ℂ)^2*(-(k:ℂ)*(a^(n+1)*r)) := by
++    (ha : a + star a = 2 - (h : ℂ) ^ 2 * k) :
++    a ^ (n + 2) * r = 2 * (a ^ (n + 1) * r) - a ^ n * r +
++      (h : ℂ) ^ 2 * (-(k : ℂ) * (a ^ (n + 1) * r)) := by
+@@ -23 +41 @@
+-    (balance : ∀ i, lap G (fun j => r j) i = (massA (r i) (p i)-K:ℝ)* (r i:ℂ)) :
++    (balance : ∀ i, lap G (fun j => r j) i = (massA (r i) (p i) - K : ℝ) * (r i : ℂ)) :
+@@ -25,2 +43,2 @@
+-      fields (fun i => -(K:ℂ)*(a^n*r i))
+-        (fun i => -(massB (r i) (p i):ℂ)*(b i^n*p i)) 0 0 := by
++      fields (fun i => -(K : ℂ) * (a ^ n * r i))
++        (fun i => -(massB (r i) (p i) : ℂ) * (b i ^ n * p i)) 0 0 := by
+@@ -47,4 +65,4 @@
+-    (ca : a + star a = 2-(h:ℂ)^2*K)
+-    (cb : ∀ i, b i + star (b i) = 2-(h:ℂ)^2*massB (r i) (p i))
+-    (balance : ∀ i, lap G (fun j => r j) i = (massA (r i) (p i)-K:ℝ)*(r i:ℂ)) (n : ℕ) :
+-    orbit a b r p (n+2) = advance h (c19Bond G) (orbit a b r p n) (orbit a b r p (n+1)) := by
++    (ca : a + star a = 2 - (h : ℂ) ^ 2 * K)
++    (cb : ∀ i, b i + star (b i) = 2 - (h : ℂ) ^ 2 * massB (r i) (p i))
++    (balance : ∀ i, lap G (fun j => r j) i = (massA (r i) (p i) - K : ℝ) * (r i : ℂ)) (n : ℕ) :
++    orbit a b r p (n + 2) = advance h (c19Bond G) (orbit a b r p n) (orbit a b r p (n + 1)) := by
+@@ -59,2 +77,2 @@
+-    (ha : 0 ≤ massA r p * (1-h^2*massA r p/4))
+-    (hb : 0 ≤ massB r p * (1-h^2*massB r p/4)) (n : ℕ) :
++    (ha : 0 ≤ massA r p * (1 - h ^ 2 * massA r p / 4))
++    (hb : 0 ≤ massB r p * (1 - h ^ 2 * massB r p / 4)) (n : ℕ) :
+@@ -63 +81 @@
+-    q (n+2) = advance h (c19Bond G) (q n) (q (n+1)) := by
++    q (n + 2) = advance h (c19Bond G) (q n) (q (n + 1)) := by
+--- a/LeanPool/C19OpticalMetric/Interval.lean
++++ b/LeanPool/C19OpticalMetric/Interval.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,6 @@
+-public import LeanMetric.Ranging
++
++public import LeanPool.C19OpticalMetric.Optical
++public import LeanPool.C19OpticalMetric.Ranging
++public import LeanPool.C19OpticalMetric.Rays
++
++/-! # Calibrating the spatial interval by a round trip -/
+@@ -9,3 +27,8 @@
+-def disc (x z : ℝ) := (1+x+z)^2-4*x
+-def fast (x z : ℝ) := (1+x+z+Real.sqrt (disc x z))/2
+-def spatial (x z : ℝ) := x/fast x z
++/-- Discriminant of the normalized two-branch characteristic polynomial. -/
++def disc (x z : ℝ) := (1 + x + z) ^ 2 - 4 * x
++
++/-- Larger root of the normalized characteristic polynomial. -/
++def fast (x z : ℝ) := (1 + x + z + Real.sqrt (disc x z)) / 2
++
++/-- Squared spatial scale calibrated by the fast branch and the local clock coefficient `x`. -/
++def spatial (x z : ℝ) := x / fast x z
+@@ -32 +55 @@
+-    (∀ b : ℝ, -x+b*fast x z = 0 ↔ b=spatial x z) := by
++    (∀ b : ℝ, -x + b * fast x z = 0 ↔ b = spatial x z) := by
+@@ -52 +75 @@
+-    rangeRatio (Real.sqrt x*(2*d/Real.sqrt (fast x z))/2) d = spatial x z := by
++    rangeRatio (Real.sqrt x * (2 * d / Real.sqrt (fast x z)) / 2) d = spatial x z := by
+@@ -58 +81 @@
+-    (lx : 225/361 ≤ x) (lt : x < X) (ux : X < 1)
++    (lx : 225 / 361 ≤ x) (lt : x < X) (ux : X < 1)
+@@ -61 +84 @@
+-    1/Real.sqrt (fast x z) < 1/Real.sqrt (fast X Z) := by
++    1 / Real.sqrt (fast x z) < 1 / Real.sqrt (fast X Z) := by
+@@ -91,2 +114,2 @@
+-      HasDerivAt (fun d : ℝ => spatial (x*(1-d)^2) (exterior A (x*(1-d)^2)) /
+-        spatial x (exterior A x)) (2*(η-1)) 0 ∧
++      HasDerivAt (fun d : ℝ => spatial (x * (1 - d) ^ 2) (exterior A (x * (1 - d) ^ 2)) /
++        spatial x (exterior A x)) (2 * (η - 1)) 0 ∧
+@@ -125 +148 @@
+-    (hb : 0 < B) (kin : Tendsto (fun n => 1/K n) atTop (𝓝 0))
++    (kin : Tendsto (fun n => 1 / K n) atTop (𝓝 0))
+@@ -127,2 +150,2 @@
+-    (ray : Tendsto (fun n => E n/K n) atTop (𝓝 V))
+-    (law : ∀ n, E n = x*(M + K n/B)) : V = x/B := by
++    (ray : Tendsto (fun n => E n / K n) atTop (𝓝 V))
++    (law : ∀ n, E n = x * (M + K n / B)) : V = x / B := by
+@@ -134,3 +157,3 @@
+-  rw [law]
+-  have := nz n
+-  field_simp
++  rw [mul_one_div, law, mul_add, add_div]
++  congr 1
++  rw [← mul_div_assoc, mul_comm x (K n), mul_div_assoc, mul_div_cancel_left₀ _ (nz n)]
+@@ -141,3 +164,3 @@
+-    (rate : HasDerivAt B (2*(η-1)) 0) (base : B 0 = 1) (hk : 0 < K) :
+-    HasDerivAt (fun d : ℝ => Rays.jacobi (K+M) M ((1-d)^2) (B d)/K)
+-      (2*(η+M/K)) 0 := by
++    (rate : HasDerivAt B (2 * (η - 1)) 0) (base : B 0 = 1) (hk : 0 < K) :
++    HasDerivAt (fun d : ℝ => Rays.jacobi (K + M) M ((1 - d) ^ 2) (B d) / K)
++      (2 * (η + M / K)) 0 := by
+@@ -151,3 +174,3 @@
+-    (kin : Tendsto (fun n => 1/K n) atTop (𝓝 0)) (nz : ∀ n, K n ≠ 0)
+-    (ray : Tendsto (fun n => E n/K n) atTop (𝓝 (spatial x z))) :
+-    ¬ ∀ n, E n = x*(M + K n/spatial x z) := by
++    (kin : Tendsto (fun n => 1 / K n) atTop (𝓝 0)) (nz : ∀ n, K n ≠ 0)
++    (ray : Tendsto (fun n => E n / K n) atTop (𝓝 (spatial x z))) :
++    ¬ ∀ n, E n = x * (M + K n / spatial x z) := by
+@@ -155,2 +178 @@
+-  obtain ⟨b,lo,_,_⟩ := local_metric px pz
+-  have h := massive_limit b kin nz ray law
++  have h := massive_limit kin nz ray law
+@@ -161,2 +183,2 @@
+-    field_simp] at h
+-  linarith
++    field_simp [px.ne', pos.ne']] at h
++  exact ((local_metric px pz).2.1.trans pf).ne h
+--- a/LeanPool/C19OpticalMetric/Joint.lean
++++ b/LeanPool/C19OpticalMetric/Joint.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,7 @@
+-public import LeanMetric.Refinement
++
++public import LeanPool.C19OpticalMetric.Clock
++public import LeanPool.C19OpticalMetric.Reference
++public import LeanPool.C19OpticalMetric.Refinement
++public import LeanPool.C19OpticalMetric.Scaling
++
++/-! # Joint scaling of phase and time step -/
+@@ -12,3 +31,4 @@
+-  (1-t^2*M/2)*L*centered (t*L) y +
+-  2*Real.sqrt (M*(1-t^2*M/4))*y*Real.sinc (t*L*y)
+-
++  (1 - t ^ 2 * M / 2) * L * centered (t * L) y +
++  2 * Real.sqrt (M * (1 - t ^ 2 * M / 4)) * y * Real.sinc (t * L * y)
++
++/-- Characteristic determinant after jointly rescaling the time step and spatial symbol. -/
+@@ -16 +36 @@
+-  (rowZoom t L A y-m11 p)*(rowZoom t L B y-m22 r) - mix r p ^ 2
++  (rowZoom t L A y - m11 p) * (rowZoom t L B y - m22 r) - mix r p ^ 2
+@@ -19 +39 @@
+-    shift (rotor t M) (t*L*y) = t^2*L*rowZoom t L M y := by
++    shift (rotor t M) (t * L * y) = t ^ 2 * L * rowZoom t L M y := by
+@@ -28,2 +48,2 @@
+-    det (rotor t A) (rotor t B) r p (t^2*L) (t*L*y) =
+-      (t^2*L)^2 * jointChar t L A B r p y := by
++    det (rotor t A) (rotor t B) r p (t ^ 2 * L) (t * L * y) =
++      (t ^ 2 * L) ^ 2 * jointChar t L A B r p y := by
+@@ -34 +54,2 @@
+-def limitingRotor (M : ℝ) : ℂ := ⟨0,Real.sqrt M⟩
++/-- Purely imaginary coefficient of the limiting temporal symbol at load `M`. -/
++def limitingRotor (M : ℝ) : ℂ := ⟨0, Real.sqrt M⟩
+@@ -58 +79 @@
+-      ((t n)^2*L n) (t n*L n*y n) = 0) :
++      ((t n) ^ 2 * L n) (t n * L n * y n) = 0) :
+@@ -96,2 +117,2 @@
+-    (low : (a-m11 p)*(b-m22 r) - mix r p ^ 2 = 0)
+-    (high : (c-m11 p)*(d-m22 r) - mix r p ^ 2 = 0) :
++    (low : (a - m11 p) * (b - m22 r) - mix r p ^ 2 = 0)
++    (high : (c - m11 p) * (d - m22 r) - mix r p ^ 2 = 0) :
+@@ -120,3 +141,3 @@
+-    2*Real.sqrt B*x < m22 r ∧ m22 r < 1 ∧ 1 < m11 p ∧ m11 p < 2*Real.sqrt A*z :=
+-  straddleRows hr lt hp (mul_lt_mul_of_pos_left xz (by positivity : 0 < 2*Real.sqrt A))
+-    (mul_lt_mul_of_pos_left xz (by positivity : 0 < 2*Real.sqrt B)) low high
++    2 * Real.sqrt B * x < m22 r ∧ m22 r < 1 ∧ 1 < m11 p ∧ m11 p < 2 * Real.sqrt A * z :=
++  straddleRows hr lt hp (mul_lt_mul_of_pos_left xz (by positivity : 0 < 2 * Real.sqrt A))
++    (mul_lt_mul_of_pos_left xz (by positivity : 0 < 2 * Real.sqrt B)) low high
+@@ -129 +150 @@
+-    (2*Real.sqrt B*x)*(2*Real.sqrt A*z) = clock r ^ 2 := by
++    (2 * Real.sqrt B * x) * (2 * Real.sqrt A * z) = clock r ^ 2 := by
+@@ -160,2 +181,2 @@
+-      2*Real.sqrt B*x < 1 ∧ 1 < 2*Real.sqrt A*z ∧
+-      (2*Real.sqrt B*x)*(2*Real.sqrt A*z) = clock radius0 ^ 2 := by
++      2 * Real.sqrt B * x < 1 ∧ 1 < 2 * Real.sqrt A * z ∧
++      (2 * Real.sqrt B * x) * (2 * Real.sqrt A * z) = clock radius0 ^ 2 := by
+@@ -175,2 +196,2 @@
+-    (product : ∀ᶠ d in 𝓝 (0:ℝ), a d*b d = (1-d)^2) :
+-    x+y = -2 ∧ (x = y → x = -1) := by
++    (product : ∀ᶠ d in 𝓝 (0 : ℝ), a d * b d = (1 - d) ^ 2) :
++    x + y = -2 ∧ (x = y → x = -1) := by
+--- a/LeanPool/C19OpticalMetric/LocalTensor.lean
++++ b/LeanPool/C19OpticalMetric/LocalTensor.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,2 @@
+-public import LeanMetric.Interval
++
++public import LeanPool.C19OpticalMetric.Interval
+@@ -3,0 +18,2 @@
++
++/-! # Reconstructing a symmetric tensor from a clock and directional rays -/
+@@ -8,0 +25 @@
++/-- Real four-by-four matrix representing a tensor in one time and three space coordinates. -/
+@@ -13 +30 @@
+-  Matrix.diagonal (fun i => if i = 0 then -x else x/f)
++  Matrix.diagonal (fun i => if i = 0 then -x else x / f)
+@@ -14,0 +32 @@
++/-- Diagonal tensor with reciprocal entries of the calibrated covariant tensor. -/
+@@ -16 +34 @@
+-  Matrix.diagonal (fun i => if i = 0 then (-x)⁻¹ else (x/f)⁻¹)
++  Matrix.diagonal (fun i => if i = 0 then (-x)⁻¹ else (x / f)⁻¹)
+@@ -20,2 +38,3 @@
+-  g 0 0*t^2 + g 1 1*u^2 + g 2 2*v^2 + g 3 3*w^2 +
+-  2*(g 0 1*t*u + g 0 2*t*v + g 0 3*t*w + g 1 2*u*v + g 1 3*u*w + g 2 3*v*w)
++  g 0 0 * t ^ 2 + g 1 1 * u ^ 2 + g 2 2 * v ^ 2 + g 3 3 * w ^ 2 +
++  2 * (g 0 1 * t * u + g 0 2 * t * v + g 0 3 * t * w +
++    g 1 2 * u * v + g 1 3 * u * w + g 2 3 * v * w)
+@@ -28 +47 @@
+-  null : ∀ t u v w : ℝ, u^2 + v^2 + w^2 = f*t^2 → form g t u v w = 0
++  null : ∀ t u v w : ℝ, u ^ 2 + v ^ 2 + w ^ 2 = f * t ^ 2 → form g t u v w = 0
+@@ -39 +58 @@
+-    form (metric x f) t u v w = -x*t^2 + (x/f)*(u^2 + v^2 + w^2) := by
++    form (metric x f) t u v w = -x * t ^ 2 + (x / f) * (u ^ 2 + v ^ 2 + w ^ 2) := by
+@@ -44 +63 @@
+-    form (metric x f) t u v w = 0 ↔ u^2 + v^2 + w^2 = f*t^2 := by
++    form (metric x f) t u v w = 0 ↔ u ^ 2 + v ^ 2 + w ^ 2 = f * t ^ 2 := by
+@@ -64,3 +83,3 @@
+-private theorem axial {a b s : ℝ} (hs : 0 < s) (sq : s^2 = f)
+-    (p : -x + a*s^2 + 2*b*s = 0) (m : -x + a*(-s)^2 + 2*b*(-s) = 0) :
+-    a = x/f ∧ b = 0 := by
++private theorem axial {a b s : ℝ} (hs : 0 < s) (sq : s ^ 2 = f)
++    (p : -x + a * s ^ 2 + 2 * b * s = 0) (m : -x + a * (-s) ^ 2 + 2 * b * (-s) = 0) :
++    a = x / f ∧ b = 0 := by
+@@ -72 +90,0 @@
+-set_option maxHeartbeats 900000 in
+@@ -106 +124 @@
+-    form (metric 1 (Interval.fast 1 0)) t u v w = -t^2 + (u^2+v^2+w^2) := by
++    form (metric 1 (Interval.fast 1 0)) t u v w = -t ^ 2 + (u ^ 2 + v ^ 2 + w ^ 2) := by
+--- a/LeanPool/C19OpticalMetric/MassSplit.lean
++++ b/LeanPool/C19OpticalMetric/MassSplit.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2,2 +15,5 @@
+-public import LeanMetric.GapTest
+-public import LeanMetric.Dispersion
++
++public import LeanPool.C19OpticalMetric.GapTest
++public import LeanPool.C19OpticalMetric.Dispersion
++
++/-! # Removing the zero-momentum contribution -/
+@@ -14,2 +30,2 @@
+-    frozenPoly (r^2/722) (p^2/722) M K (2*X) =
+-      (K-X*m11 p)*(M-X*m22 r) - (X*mix r p)^2 := by
++    frozenPoly (r ^ 2 / 722) (p ^ 2 / 722) M K (2 * X) =
++      (K - X * m11 p) * (M - X * m22 r) - (X * mix r p) ^ 2 := by
+@@ -22,2 +38,2 @@
+-    4*frozenPoly (r^2/722) (p^2/722) (shift b x/2) (shift a x/2) (2*X) =
+-      det a b r p (2*X) x := by
++    4 * frozenPoly (r ^ 2 / 722) (p ^ 2 / 722) (shift b x / 2) (shift a x / 2) (2 * X) =
++      det a b r p (2 * X) x := by
+@@ -31,2 +47,2 @@
+-    (A+X*m11 p)*u^2 - 2*X*mix r p*u*v + (B+X*m22 r)*v^2 -
+-      (A*u^2+B*v^2) = X*stiffness r p u v := by
++    (A + X * m11 p) * u ^ 2 - 2 * X * mix r p * u * v + (B + X * m22 r) * v ^ 2 -
++      (A * u ^ 2 + B * v ^ 2) = X * stiffness r p u v := by
+@@ -34 +49,0 @@
+-  unfold m11 m22 mix
+@@ -39,2 +54,2 @@
+-      (A+X*m11 p)*u^2 - 2*X*mix r p*u*v + (B+X*m22 r)*v^2 -
+-        (A*u^2+B*v^2) = X*(c*(u^2+v^2))) ↔ p = 0 ∧ r^2 = 361 := by
++      (A + X * m11 p) * u ^ 2 - 2 * X * mix r p * u * v + (B + X * m22 r) * v ^ 2 -
++        (A * u ^ 2 + B * v ^ 2) = X * (c * (u ^ 2 + v ^ 2))) ↔ p = 0 ∧ r ^ 2 = 361 := by
+@@ -47 +62 @@
+-    a*(u-v) + (a*u-b*v) = (a+b)*(u-v) + (a-b)*u := by ring
++    a * (u - v) + (a * u - b * v) = (a + b) * (u - v) + (a - b) * u := by ring
+@@ -52,3 +67,3 @@
+-    (profile : 2 * ∑ i, w i * (a-φ i) = P) :
+-    (2*a-P/361)*u + (2/361)*∑ i, w i * (a*(u-v i)+(a*u-φ i*v i)) =
+-      2*a*u + (2/361)*∑ i, w i * ((a+φ i)*(u-v i)) := by
++    (profile : 2 * ∑ i, w i * (a - φ i) = P) :
++    (2 * a - P / 361) * u + (2 / 361)*∑ i, w i * (a * (u - v i) + (a * u - φ i * v i)) =
++      2 * a * u + (2 / 361)*∑ i, w i * ((a + φ i) * (u - v i)) := by
+@@ -63,5 +78,5 @@
+-    (light : ((1/2)*(2*k)-(1/2)*k-(1/2+0)*m)*u +
+-      fixedLoadTerm (1/2) 0 m k (2*k) (-φ) 0 φ 0 = 0)
+-    (matter : ((1/2)*(2*m)-(1/2)*k-(1/2+0)*m)*v +
+-      fixedLoadTerm (1/2) 0 m k (2*m) (-φ) 0 φ 0 = 0) :
+-    u/2 = 0 ∧ v/2-φ = 2*φ*m := by
++    (light : ((1 / 2) * (2 * k) - (1 / 2) * k - (1 / 2 + 0) * m) * u +
++      fixedLoadTerm (1 / 2) 0 m k (2 * k) (-φ) 0 φ 0 = 0)
++    (matter : ((1 / 2) * (2 * m) - (1 / 2) * k - (1 / 2 + 0) * m) * v +
++      fixedLoadTerm (1 / 2) 0 m k (2 * m) (-φ) 0 φ 0 = 0) :
++    u / 2 = 0 ∧ v / 2 - φ = 2 * φ * m := by
+@@ -79 +94 @@
+-    (shell : ∀ᶠ s in 𝓝 (0:ℝ),
++    (shell : ∀ᶠ s in 𝓝 (0 : ℝ),
+@@ -81,4 +96,4 @@
+-        12*(1-Real.cos (q s * scale s))/361) :
+-    (12/361)*Real.sin (q 0)*d + g*Real.sin (γ 0) =
+-      h*(12/361)*(q 0)*Real.sin (q 0) +
+-      l*(ω*Real.sin ω - γ 0*Real.sin (γ 0)) := by
++        12 * (1 - Real.cos (q s * scale s)) / 361) :
++    (12 / 361) * Real.sin (q 0) * d + g * Real.sin (γ 0) =
++      h * (12 / 361) * (q 0) * Real.sin (q 0) +
++      l * (ω * Real.sin ω - γ 0 * Real.sin (γ 0)) := by
+@@ -94,3 +109,3 @@
+-theorem freeRestLeading (h l : ℝ) (light : h+l = 0)
+-    (matter : 2*Real.sin (Real.pi/3) = 2*h*Real.sin (Real.pi/3) +
+-      l*(Real.sin (Real.pi/3) + Real.pi/3*Real.cos (Real.pi/3))) :
++theorem freeRestLeading (h l : ℝ) (light : h + l = 0)
++    (matter : 2 * Real.sin (Real.pi / 3) = 2 * h * Real.sin (Real.pi / 3) +
++      l * (Real.sin (Real.pi / 3) + Real.pi / 3 * Real.cos (Real.pi / 3))) :
+@@ -108,4 +123,4 @@
+-theorem freeRestMismatch (h l : ℝ) (light : h+l = 0)
+-    (nextLight : (361/36)*h + (1/3)*l = 0) :
+-    2*Real.sin (Real.pi/3) ≠ 2*h*Real.sin (Real.pi/3) +
+-      l*(Real.sin (Real.pi/3) + Real.pi/3*Real.cos (Real.pi/3)) := by
++theorem freeRestMismatch (h l : ℝ) (light : h + l = 0)
++    (nextLight : (361 / 36) * h + (1 / 3) * l = 0) :
++    2 * Real.sin (Real.pi / 3) ≠ 2 * h * Real.sin (Real.pi / 3) +
++      l * (Real.sin (Real.pi / 3) + Real.pi / 3 * Real.cos (Real.pi / 3)) := by
+--- a/LeanPool/C19OpticalMetric/Occupied.lean
++++ b/LeanPool/C19OpticalMetric/Occupied.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2,2 +15,5 @@
+-public import LeanMetric.Joint
+-public import LeanMetric.Rays
++
++public import LeanPool.C19OpticalMetric.Clock
++public import LeanPool.C19OpticalMetric.Joint
++
++/-! # Readings relative to an occupied reference state -/
+@@ -13 +29 @@
+-    (ref : l*f = clock r ^ 2) (hr : r ≠ 0)
++    (ref : l * f = clock r ^ 2) (hr : r ≠ 0)
+@@ -15,3 +31,3 @@
+-    (low : leading (limitingRotor A) (limitingRotor B) (r*(1-d)) p x = 0)
+-    (high : leading (limitingRotor A) (limitingRotor B) (r*(1-d)) p z = 0) :
+-    (2*Real.sqrt B*x/l)*(2*Real.sqrt A*z/f) = (1-d)^2 := by
++    (low : leading (limitingRotor A) (limitingRotor B) (r * (1 - d)) p x = 0)
++    (high : leading (limitingRotor A) (limitingRotor B) (r * (1 - d)) p z = 0) :
++    (2 * Real.sqrt B * x / l) * (2 * Real.sqrt A * z / f) = (1 - d) ^ 2 := by
+@@ -25 +41 @@
+-    (da : HasDerivAt A (-2*i) 0) (db : HasDerivAt B (-2*j) 0)
++    (da : HasDerivAt A (-2 * i) 0) (db : HasDerivAt B (-2 * j) 0)
+@@ -27 +43 @@
+-    (curve : ∀ᶠ d in 𝓝 (0:ℝ), A d*B d = (1-d)^2) : i+j=1 := by
++    (curve : ∀ᶠ d in 𝓝 (0 : ℝ), A d * B d = (1 - d) ^ 2) : i + j = 1 := by
+@@ -38,2 +54,2 @@
+-    (one : k+m*a=i+g*a) (two : k+m*b=i+g*b)
+-    (three : k+m*c=j+h*c) (four : k+m*d=j+h*d) : i=j := by
++    (one : k + m * a = i + g * a) (two : k + m * b = i + g * b)
++    (three : k + m * c = j + h * c) (four : k + m * d = j + h * d) : i = j := by
+@@ -51 +67 @@
+-    (da : HasDerivAt A (-2*i) 0) (db : HasDerivAt B (-2*j) 0)
++    (da : HasDerivAt A (-2 * i) 0) (db : HasDerivAt B (-2 * j) 0)
+@@ -53,3 +69,4 @@
+-    (curve : ∀ᶠ x in 𝓝 (0:ℝ), A x*B x = (1-x)^2)
+-    (upper : 0 < -2*j) (ab : a ≠ b) (cd : c ≠ d) :
+-    ¬ ∃ k m : ℝ, k+m*a=i+g*a ∧ k+m*b=i+g*b ∧ k+m*c=j+h*c ∧ k+m*d=j+h*d := by
++    (curve : ∀ᶠ x in 𝓝 (0 : ℝ), A x * B x = (1 - x) ^ 2)
++    (upper : 0 < -2 * j) (ab : a ≠ b) (cd : c ≠ d) :
++    ¬ ∃ k m : ℝ, k + m * a = i + g * a ∧ k + m * b = i + g * b ∧
++      k + m * c = j + h * c ∧ k + m * d = j + h * d := by
+--- a/LeanPool/C19OpticalMetric/Optical.lean
++++ b/LeanPool/C19OpticalMetric/Optical.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2,2 +15,6 @@
+-public import LeanMetric.Symbolic
+-public import LeanMetric.Radar
++
++public import LeanPool.C19OpticalMetric.Clock
++public import LeanPool.C19OpticalMetric.Joint
++public import LeanPool.C19OpticalMetric.Radar
++
++/-! # Persistence of outer roots under refinement -/
+@@ -13 +30 @@
+-    rotor (T*e) A = rotor T (e^2*A) := by
++    rotor (T * e) A = rotor T (e ^ 2 * A) := by
+@@ -20,0 +38 @@
++/-- Rescaled rotating determinant at temporal scale `T` and relative step size `e`. -/
+@@ -22 +40 @@
+-  jointChar T 1 (e^2*A) (e^2*B) r p y
++  jointChar T 1 (e ^ 2 * A) (e ^ 2 * B) r p y
+@@ -25,2 +43,2 @@
+-    det (rotor (T*e) A) (rotor (T*e) B) r p (T^2) (T*y) =
+-      T^4 * response A B r p T e y := by
++    det (rotor (T * e) A) (rotor (T * e) B) r p (T ^ 2) (T * y) =
++      T ^ 4 * response A B r p T e y := by
+@@ -32 +50 @@
+-    response A B r p 0 0 y = poly r p (y^2) := by
++    response A B r p 0 0 y = poly r p (y ^ 2) := by
+@@ -40 +58 @@
+-      (𝓝 (poly r p (Y^2))) := by
++      (𝓝 (poly r p (Y ^ 2))) := by
+@@ -52,3 +70,3 @@
+-    (shell : ∀ n, det (rotor (T n*e n) A) (rotor (T n*e n) B) r p
+-      ((T n)^2) (T n*y n) = 0) :
+-    poly r p (Y^2) = 0 := by
++    (shell : ∀ n, det (rotor (T n * e n) A) (rotor (T n * e n) B) r p
++      ((T n) ^ 2) (T n * y n) = 0) :
++    poly r p (Y ^ 2) = 0 := by
+@@ -61,0 +80,34 @@
++private theorem bracket_modes {T e : ℕ → ℝ} {r p a b : ℝ} (A B : ℝ)
++    (ht : Tendsto T atTop (𝓝 0)) (he : Tendsto e atTop (𝓝 0))
++    (pos : ∀ n, 0 < e n) (pa : 0 < a) (hab : a < b)
++    (opposite : (0 : ℝ) ∈ Set.uIoo (poly r p a) (poly r p b)) :
++    ∀ᶠ n in atTop, ∃ y : ℝ, a < y ^ 2 ∧ y ^ 2 < b ∧
++      det (rotor (T n * e n) A) (rotor (T n * e n) B) r p ((T n) ^ 2) (T n * y) = 0 := by
++  have pb := pa.trans hab
++  have lower := scaled_limit A B r p ht he (tendsto_const_nhds (x := Real.sqrt a))
++  have upper := scaled_limit A B r p ht he (tendsto_const_nhds (x := Real.sqrt b))
++  rw [Real.sq_sqrt pa.le] at lower
++  rw [Real.sq_sqrt pb.le] at upper
++  have signs : ∀ᶠ n in atTop, (0 : ℝ) ∈
++      Set.uIoo (response A B r p (T n) (e n) (Real.sqrt a))
++        (response A B r p (T n) (e n) (Real.sqrt b)) := by
++    exact ((lower.min upper).eventually (gt_mem_nhds opposite.1)).and
++      ((lower.max upper).eventually (lt_mem_nhds opposite.2))
++  filter_upwards [signs] with n hn
++  have h : Real.sqrt a ≤ Real.sqrt b := Real.sqrt_le_sqrt hab.le
++  have cont : Continuous (response A B r p (T n) (e n)) := by
++    unfold response jointChar rowZoom centered
++    fun_prop
++  have zero : (0 : ℝ) ∈ response A B r p (T n) (e n) '' Set.Ioo (Real.sqrt a) (Real.sqrt b) := by
++    simp only [Set.uIoo_eq_union, Set.mem_union] at hn
++    exact hn.elim (fun forward => intermediate_value_Ioo h cont.continuousOn forward)
++      (fun backward => intermediate_value_Ioo' h cont.continuousOn backward)
++  obtain ⟨y, ⟨lo, hi⟩, eq⟩ := zero
++  have hy := (Real.sqrt_nonneg a).trans lo.le
++  refine ⟨y, ?_, ?_, ?_⟩
++  · rw [← Real.sq_sqrt pa.le]
++    exact (sq_lt_sq₀ (Real.sqrt_nonneg a) hy).2 lo
++  · rw [← Real.sq_sqrt pb.le]
++    exact (sq_lt_sq₀ hy (Real.sqrt_nonneg b)).2 hi
++  · rw [scaled_det A B r p _ _ _ (pos n).le, eq, mul_zero]
++
+@@ -67 +119 @@
+-    (fac : ∀ t, poly r p t = (t-l)*(t-f))
++    (fac : ∀ t, poly r p t = (t - l) * (t - f))
+@@ -69,20 +121,6 @@
+-    ∀ᶠ n in atTop, ∃ y : ℝ, a < y^2 ∧ y^2 < b ∧
+-      det (rotor (T n*e n) A) (rotor (T n*e n) B) r p ((T n)^2) (T n*y) = 0 := by
+-  have pb : 0 < b := by linarith
+-  have u := scaled_limit A B r p ht he (tendsto_const_nhds (x:=Real.sqrt a))
+-  have v := scaled_limit A B r p ht he (tendsto_const_nhds (x:=Real.sqrt b))
+-  rw [Real.sq_sqrt pa.le,fac] at u
+-  rw [Real.sq_sqrt pb.le,fac] at v
+-  filter_upwards [u.eventually (gt_mem_nhds (mul_neg_of_pos_of_neg
+-    (sub_pos.mpr la) (sub_neg.mpr af))), v.eventually (lt_mem_nhds
+-    (mul_pos (sub_pos.mpr (la.trans (af.trans fb))) (sub_pos.mpr fb)))] with n un vn
+-  have h : Real.sqrt a < Real.sqrt b := Real.sqrt_lt_sqrt pa.le (af.trans fb)
+-  have cont : Continuous (response A B r p (T n) (e n)) := by
+-    unfold response jointChar rowZoom centered
+-    fun_prop
+-  obtain ⟨y,⟨lo,hi⟩,eq⟩ := intermediate_value_Ioo h.le cont.continuousOn
+-    (show (0:ℝ) ∈ Set.Ioo _ _ from ⟨un,vn⟩)
+-  refine ⟨y, ?_, ?_, ?_⟩
+-  · nlinarith [Real.sq_sqrt pa.le,Real.sqrt_pos.mpr pa]
+-  · nlinarith [Real.sq_sqrt pb.le,Real.sqrt_pos.mpr pa]
+-  · rw [scaled_det A B r p _ _ _ (pos n).le, eq, mul_zero]
++    ∀ᶠ n in atTop, ∃ y : ℝ, a < y ^ 2 ∧ y ^ 2 < b ∧
++      det (rotor (T n * e n) A) (rotor (T n * e n) B) r p ((T n) ^ 2) (T n * y) = 0 := by
++  apply bracket_modes A B ht he pos pa (af.trans fb)
++  rw [fac a, fac b]
++  exact Set.mem_uIoo_of_lt (mul_neg_of_pos_of_neg (sub_pos.mpr la) (sub_neg.mpr af))
++    (mul_pos (sub_pos.mpr (la.trans (af.trans fb))) (sub_pos.mpr fb))
+@@ -95 +133 @@
+-    (fac : ∀ t, poly r p t = (t-l)*(t-f))
++    (fac : ∀ t, poly r p t = (t - l) * (t - f))
+@@ -97,20 +135,6 @@
+-    ∀ᶠ n in atTop, ∃ y : ℝ, a < y^2 ∧ y^2 < b ∧
+-      det (rotor (T n*e n) A) (rotor (T n*e n) B) r p ((T n)^2) (T n*y) = 0 := by
+-  have pb : 0 < b := by linarith
+-  have u := scaled_limit A B r p ht he (tendsto_const_nhds (x:=Real.sqrt a))
+-  have v := scaled_limit A B r p ht he (tendsto_const_nhds (x:=Real.sqrt b))
+-  rw [Real.sq_sqrt pa.le,fac] at u
+-  rw [Real.sq_sqrt pb.le,fac] at v
+-  filter_upwards [u.eventually (lt_mem_nhds (mul_pos_of_neg_of_neg
+-    (sub_neg.mpr al) (sub_neg.mpr (al.trans (lb.trans bf))))), v.eventually
+-      (gt_mem_nhds (mul_neg_of_pos_of_neg (sub_pos.mpr lb) (sub_neg.mpr bf)))] with n un vn
+-  have h : Real.sqrt a < Real.sqrt b := Real.sqrt_lt_sqrt pa.le (al.trans lb)
+-  have cont : Continuous (response A B r p (T n) (e n)) := by
+-    unfold response jointChar rowZoom centered
+-    fun_prop
+-  obtain ⟨y,⟨lo,hi⟩,eq⟩ := intermediate_value_Ioo' h.le cont.continuousOn
+-    (show (0:ℝ) ∈ Set.Ioo _ _ from ⟨vn,un⟩)
+-  refine ⟨y, ?_, ?_, ?_⟩
+-  · nlinarith [Real.sq_sqrt pa.le,Real.sqrt_pos.mpr pa]
+-  · nlinarith [Real.sq_sqrt pb.le,Real.sqrt_pos.mpr pa]
+-  · rw [scaled_det A B r p _ _ _ (pos n).le, eq, mul_zero]
++    ∀ᶠ n in atTop, ∃ y : ℝ, a < y ^ 2 ∧ y ^ 2 < b ∧
++      det (rotor (T n * e n) A) (rotor (T n * e n) B) r p ((T n) ^ 2) (T n * y) = 0 := by
++  apply bracket_modes A B ht he pos pa (al.trans lb)
++  rw [fac a, fac b]
++  exact Set.mem_uIoo_of_gt (mul_neg_of_pos_of_neg (sub_pos.mpr lb) (sub_neg.mpr bf))
++    (mul_pos_of_neg_of_neg (sub_neg.mpr al) (sub_neg.mpr (al.trans (lb.trans bf))))
+@@ -121,3 +145,3 @@
+-theorem ruler {l f L F r R : ℝ} (hr : 0 < r) (hR : 0 < R)
+-    (here : l*f=clock r ^ 2) (base : L*F=clock R ^ 2) :
+-    (r/R)^2 = (l/L)*(f/F) := by
++theorem ruler {l f L F r R : ℝ} (hR : 0 < R)
++    (here : l * f = clock r ^ 2) (base : L * F = clock R ^ 2) :
++    (r / R) ^ 2 = (l / L) * (f / F) := by
+@@ -131 +155 @@
+-    rangeRatio (N*(2*d/v)/2) d = N^2/v^2 := by
++    rangeRatio (N * (2 * d / v) / 2) d = N ^ 2 / v ^ 2 := by
+@@ -138,2 +162,2 @@
+-    (prod : N^2 = (l/L)*(f/F)) (speed : v^2=f/F) :
+-    (-N^2 + B*v^2 = 0) ↔ B=l/L := by
++    (prod : N ^ 2 = (l / L) * (f / F)) (speed : v ^ 2 = f / F) :
++    (-N ^ 2 + B * v ^ 2 = 0) ↔ B = l / L := by
+--- a/LeanPool/C19OpticalMetric/OpticalBridge.lean
++++ b/LeanPool/C19OpticalMetric/OpticalBridge.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2,3 +15,6 @@
+-public import LeanMetric.OpticalMetric
+-public import LeanMetric.History
+-public import LeanMetric.Branches
++
++public import LeanPool.C19OpticalMetric.OpticalMetric
++public import LeanPool.C19OpticalMetric.History
++public import LeanPool.C19OpticalMetric.Branches
++
++/-! # Admissible rotating modes and the limit of squared phase speed -/
+@@ -13 +29,6 @@
+-def pitch (a e i j k : ℝ) := a*e*Real.sqrt (zoom19 a i j k / 12)
++def pitch (a e i j k : ℝ) := a * e * Real.sqrt (zoom19 a i j k / 12)
++
++theorem normalizedZoomLimit {a : ℕ → ℝ} {i j k : ℝ}
++    (dir : i ^ 2 + j ^ 2 + k ^ 2 = 1) (ha : Tendsto a atTop (𝓝 0)) :
++    Tendsto (fun n => zoom19 (a n) i j k) atTop (𝓝 12) := by
++  simpa only [dir, mul_one] using (spatial_refinement ha i j k).2
+@@ -17 +38 @@
+-    0 < pitch a e i j k ∧ raw19 a i j k / (12*pitch a e i j k ^ 2) = 1/e^2 := by
++    0 < pitch a e i j k ∧ raw19 a i j k / (12 * pitch a e i j k ^ 2) = 1 / e ^ 2 := by
+@@ -24 +45 @@
+-theorem meshLimit {a e : ℕ → ℝ} {i j k : ℝ} (dir : i^2+j^2+k^2 = 1)
++theorem meshLimit {a e : ℕ → ℝ} {i j k : ℝ} (dir : i ^ 2 + j ^ 2 + k ^ 2 = 1)
+@@ -28 +49 @@
+-    Tendsto (fun n => pitch (a n) (e n) i j k / (a n*e n)) atTop (𝓝 1) ∧
++    Tendsto (fun n => pitch (a n) (e n) i j k / (a n * e n)) atTop (𝓝 1) ∧
+@@ -30,3 +51,2 @@
+-      raw19 (a n) i j k / (12*pitch (a n) (e n) i j k ^ 2) = 1/(e n)^2 := by
+-  have z := (spatial_refinement ha i j k).2
+-  rw [dir,mul_one] at z
++      raw19 (a n) i j k / (12 * pitch (a n) (e n) i j k ^ 2) = 1 / (e n) ^ 2 := by
++  have z := normalizedZoomLimit dir ha
+@@ -44 +64,2 @@
+-def admissible (h A : ℝ) := 0 ≤ A*(1-h^2*A/4)
++/-- Nonnegativity condition for the rotor radicand at time step `h` and load `A`. -/
++def admissible (h A : ℝ) := 0 ≤ A * (1 - h ^ 2 * A / 4)
+@@ -57,5 +78 @@
+-  unit a ∧ unit b ∧ ∃ U V : ℂ, U ≠ 0 ∧ V ≠ 0 ∧
+-    a * (circle w * U) = 2*U - star a * (star (circle w)*U) +
+-      (h:ℂ)^2 * (-(massA r p:ℂ)*U - L*((m11 p:ℂ)*U - mix r p*V)) ∧
+-    b * (circle w * V) = 2*V - star b * (star (circle w)*V) +
+-      (h:ℂ)^2 * (-(massB r p:ℂ)*V - L*((m22 r:ℂ)*V - mix r p*U))
++  unit a ∧ unit b ∧ ∃ U V : ℂ, U ≠ 0 ∧ V ≠ 0 ∧ CoupledRows a b U V r p w h L
+@@ -69 +86 @@
+-      q (m+2) = advance (t n) (c19Bond G) (q m) (q (m+1)) := by
++      q (m + 2) = advance (t n) (c19Bond G) (q m) (q (m + 1)) := by
+@@ -82 +99 @@
+-    {a e T : ℕ → ℝ} {i j k : ℝ} (dir : i^2+j^2+k^2 = 1)
++    {a e T : ℕ → ℝ} {i j k : ℝ} (dir : i ^ 2 + j ^ 2 + k ^ 2 = 1)
+@@ -85,4 +102,4 @@
+-    {l b : ℝ} (ll : spatial (r^2/361) (p^2/361) < l)
+-    (lf : l < fast (r^2/361) (p^2/361)) (fb : fast (r^2/361) (p^2/361) < b) :
+-    ∀ᶠ n in atTop, ∃ y : ℝ, l < y^2 ∧ y^2 < b ∧ 0 < pitch (a n) (e n) i j k ∧
+-      Rows r p (T n*e n) (raw19 (a n) i j k / (12*pitch (a n) (e n) i j k ^ 2)) (T n*y) := by
++    {l b : ℝ} (ll : spatial (r ^ 2 / 361) (p ^ 2 / 361) < l)
++    (lf : l < fast (r ^ 2 / 361) (p ^ 2 / 361)) (fb : fast (r ^ 2 / 361) (p ^ 2 / 361) < b) :
++    ∀ᶠ n in atTop, ∃ y : ℝ, l < y ^ 2 ∧ y ^ 2 < b ∧ 0 < pitch (a n) (e n) i j k ∧
++      Rows r p (T n * e n) (raw19 (a n) i j k / (12 * pitch (a n) (e n) i j k ^ 2)) (T n * y) := by
+@@ -90 +107 @@
+-    (fun n => ⟨(pos n).2.2,(pos n).2.1⟩) ll lf fb
++    (fun n => (pos n).2.1) ll lf fb
+@@ -109,3 +126,2 @@
+-theorem speedLimit {a e T y : ℕ → ℝ} {i j k f : ℝ} (dir : i^2+j^2+k^2 = 1)
+-    (ha : Tendsto a atTop (𝓝 0)) (he : Tendsto e atTop (𝓝 0))
+-    (pos : ∀ n, 0 < a n ∧ 0 < e n ∧ 0 < T n)
++theorem speedLimit {a e T y : ℕ → ℝ} {i j k f : ℝ} (dir : i ^ 2 + j ^ 2 + k ^ 2 = 1)
++    (ha : Tendsto a atTop (𝓝 0)) (nonzero : ∀ᶠ n in atTop, a n ≠ 0 ∧ e n ≠ 0 ∧ T n ≠ 0)
+@@ -113,9 +129,11 @@
+-    Tendsto (fun n => ((T n*y n)/(T n*e n) /
+-      (a n / pitch (a n) (e n) i j k))^2) atTop (𝓝 f) := by
+-  obtain ⟨_,ratio,good⟩ := meshLimit dir ha he (fun n => ⟨(pos n).1,(pos n).2.1⟩)
+-  have v := hy.mul (ratio.pow 2)
+-  rw [one_pow,mul_one] at v
+-  apply v.congr'
+-  filter_upwards [good] with n hn
+-  obtain ⟨x,u,t⟩ := pos n
+-  have h := hn.1
++    Tendsto (fun n => ((T n * y n) / (T n * e n) /
++      (a n / pitch (a n) (e n) i j k)) ^ 2) atTop (𝓝 f) := by
++  have zoom := ((normalizedZoomLimit dir ha).div_const 12).sqrt
++  rw [show Real.sqrt ((12 : ℝ) / 12) = 1 by norm_num] at zoom
++  have speed := hy.mul (zoom.pow 2)
++  rw [one_pow, mul_one] at speed
++  apply speed.congr'
++  filter_upwards [nonzero] with n ⟨mesh, scale, step⟩
++  rw [← mul_pow, div_div_eq_mul_div]
++  unfold pitch
++  congr 1
+@@ -122,0 +141,2 @@
++
++alias speedLimitEventually := speedLimit
+--- a/LeanPool/C19OpticalMetric/OpticalMetric.lean
++++ b/LeanPool/C19OpticalMetric/OpticalMetric.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,5 @@
+-public import LeanMetric.LocalTensor
++
++public import LeanPool.C19OpticalMetric.LocalTensor
++public import LeanPool.C19OpticalMetric.Optical
++
++/-! # A calibrated local optical metric and its vacuum limit -/
+@@ -14,3 +31,3 @@
+-    (∀ n, 0 < T n ∧ 0 < e n) → l < a → a < f → f < b →
+-    ∀ᶠ n in atTop, ∃ y : ℝ, a < y^2 ∧ y^2 < b ∧
+-      det (rotor (T n*e n) A) (rotor (T n*e n) B) r p ((T n)^2) (T n*y) = 0
++    (∀ n, 0 < e n) → l < a → a < f → f < b →
++    ∀ᶠ n in atTop, ∃ y : ℝ, a < y ^ 2 ∧ y ^ 2 < b ∧
++      det (rotor (T n * e n) A) (rotor (T n * e n) B) r p ((T n) ^ 2) (T n * y) = 0
+@@ -23 +40 @@
+-    let s := pair (a*r) (b*p) (a*u) (b*v)
++    let s := pair (a * r) (b * p) (a * u) (b * v)
+@@ -25 +42 @@
+-      w/2 * ((1+p^2/361)*u^2 - 2*(p*r/361)*u*v + (r^2/361)*v^2)
++      w / 2 * (m11 p * u ^ 2 - 2 * mix r p * u * v + m22 r * v ^ 2)
+@@ -27,2 +44,2 @@
+-    kinetic 1 (⟨fun _ : Unit => ![v,0,0], fun _ => ![u,0,0]⟩ : Velocity Unit)
+-      = (u^2+v^2)/2
++    kinetic 1 (⟨fun _ : Unit => ![v, 0, 0], fun _ => ![u, 0, 0]⟩ : Velocity Unit)
++      = (u ^ 2 + v ^ 2) / 2
+@@ -30 +47 @@
+-    Tendsto (fun n => zoom19 (a n) i j k) atTop (𝓝 (12*(i^2+j^2+k^2)))
++    Tendsto (fun n => zoom19 (a n) i j k) atTop (𝓝 (12 * (i ^ 2 + j ^ 2 + k ^ 2)))
+@@ -32 +49 @@
+-  action : ∀ s, poly r p s = (s-l)*(s-f)
++  action : ∀ s, poly r p s = (s - l) * (s - f)
+@@ -34 +51 @@
+-  radar : ∀ d : ℝ, 0 < d → rangeRatio (Real.sqrt x*(2*d/Real.sqrt f)/2) d = l
++  radar : ∀ d : ℝ, 0 < d → rangeRatio (Real.sqrt x * (2 * d / Real.sqrt f) / 2) d = l
+@@ -40 +57 @@
+-    -x*(v 0)^2 + l*((v 1)^2 + (v 2)^2 + (v 3)^2)
++    -x * (v 0) ^ 2 + l * ((v 1) ^ 2 + (v 2) ^ 2 + (v 3) ^ 2)
+@@ -44,3 +61,3 @@
+-    let x := r^2/361
+-    let z := p^2/361
+-    poly r p s = (s-spatial x z)*(s-fast x z) := by
++    let x := r ^ 2 / 361
++    let z := p ^ 2 / 361
++    poly r p s = (s - spatial x z) * (s - fast x z) := by
+@@ -63 +80,2 @@
+-    OpticalResult r p (r^2/361) (spatial (r^2/361) (p^2/361)) (fast (r^2/361) (p^2/361)) := by
++    OpticalResult r p (r ^ 2 / 361) (spatial (r ^ 2 / 361) (p ^ 2 / 361))
++      (fast (r ^ 2 / 361) (p ^ 2 / 361)) := by
+@@ -78,3 +96,4 @@
+-    exact (LeanMetric.phased w r p u v a b ha hb).trans (congrArg (fun t => w/2*t) (matrix_form r p u v))
+-  · intro A B a b T e ht he k la af fb
+-    exact Optical.outer_modes A B ht he (fun n => (k n).2) fac la (hl.trans la) af fb
++    exact (LeanMetric.phased w r p u v a b ha hb).trans
++      (congrArg (fun t => w/2*t) (matrix_form r p u v))
++  · intro A B a b T e ht he posE la af fb
++    exact Optical.outer_modes A B ht he posE fac la (hl.trans la) af fb
+@@ -95 +114 @@
+-      atTop (𝓝 (-(v 0)^2 + ((v 1)^2+(v 2)^2+(v 3)^2))) := by
++      atTop (𝓝 (-(v 0) ^ 2 + ((v 1) ^ 2 + (v 2) ^ 2 + (v 3) ^ 2))) := by
+--- a/LeanPool/C19OpticalMetric/Radar.lean
++++ b/LeanPool/C19OpticalMetric/Radar.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,5 @@
+-public import LeanMetric.Clock
++
++public import Mathlib.Basic.Real.Basic
++public import Mathlib.Tactic.Linarith
++
++/-! # Round-trip distance ratios -/
+@@ -10 +27 @@
+-def rangeRatio (body control : ℝ) := (body / control)^2
++def rangeRatio (body control : ℝ) := (body / control) ^ 2
+--- a/LeanPool/C19OpticalMetric/Ranging.lean
++++ b/LeanPool/C19OpticalMetric/Ranging.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2,2 +15,4 @@
+-public import LeanMetric.Regulation
+-public import LeanMetric.Optical
++
++public import LeanPool.C19OpticalMetric.Regulation
++
++/-! # Separation of the two ranging branches -/
+@@ -12 +27 @@
+-    (root : shell x z f = 0) : 0 < 2*f-1-x-z := by
++    (root : shell x z f = 0) : 0 < 2 * f - 1 - x - z := by
+@@ -20 +35 @@
+-def exterior (A x : ℝ) := A-3*(x-1)^5
++def exterior (A x : ℝ) := A - 3 * (x - 1) ^ 5
+@@ -25 +40 @@
+-    (2*f x-1-x-exterior A x)*g = f x-1-15*(x-1)^4*f x := by
++    (2 * f x - 1 - x - exterior A x) * g = f x - 1 - 15 * (x - 1) ^ 4 * f x := by
+@@ -39 +54 @@
+-    (dg : (2*f-1-x-z)*g = f-1-s*f) : 0 < f-x*g := by
++    (dg : (2 * f - 1 - x - z) * g = f - 1 - s * f) : 0 < f - x * g := by
+@@ -52 +67 @@
+-    ∃ b : ℝ, 0 < b ∧ HasDerivAt (fun y => y/f y) b x := by
++    ∃ b : ℝ, 0 < b ∧ HasDerivAt (fun y => y / f y) b x := by
+@@ -60 +75 @@
+-def test (x : ℝ) := 13-23*x+15*x*(15*(x-1)^4)
++def test (x : ℝ) := 13 - 23 * x + 15 * x * (15 * (x - 1) ^ 4)
+@@ -64 +79 @@
+-    (dg : (2*f-1-x-z)*g = f-1-15*(x-1)^4*f) :
++    (dg : (2 * f - 1 - x - z) * g = f - 1 - 15 * (x - 1) ^ 4 * f) :
+@@ -68 +83,3 @@
+-    rw [ds]; exact mul_pos (by norm_num) (show 0 < (x-1)^4 by nlinarith [sq_pos_of_ne_zero (show (x-1)^2 ≠ 0 from pow_ne_zero _ (by linarith))])
++    rw [ds]
++    have hn : x - 1 ≠ 0 := sub_ne_zero.mpr hx.ne
++    exact mul_pos (by norm_num) (by positivity)
+@@ -93 +110 @@
+-    0 < test ((15.130466:ℝ)^2/361) ∧ test ((17:ℝ)^2/361) < 0 := by
++    0 < test ((15.130466 : ℝ) ^ 2 / 361) ∧ test ((17 : ℝ) ^ 2 / 361) < 0 := by
+@@ -100,2 +117,2 @@
+-    HasDerivAt (fun d : ℝ => (1-d)^2*f x/f (x*(1-d)^2))
+-      (2*(x*g/f x-1)) 0 := by
++    HasDerivAt (fun d : ℝ => (1 - d) ^ 2 * f x / f (x * (1 - d) ^ 2))
++      (2 * (x * g / f x - 1)) 0 := by
+--- a/LeanPool/C19OpticalMetric/Rays.lean
++++ b/LeanPool/C19OpticalMetric/Rays.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,8 @@
+-public import LeanMetric.Attainment
++
++public import LeanPool.C19OpticalMetric.Frozen
++public import LeanPool.C19OpticalMetric.MassSplit
++public import Mathlib.Analysis.Calculus.Deriv.Inv
++public import Mathlib.Analysis.Calculus.MeanValue
++public import Mathlib.Analysis.SpecialFunctions.Sqrt
++
++/-! # Directional constraints on the optical interval -/
+@@ -12 +32 @@
+-def jacobi (E2 M A B : ℝ) := B * (E2/A-M)
++def jacobi (E2 M A B : ℝ) := B * (E2 / A - M)
+@@ -15 +35 @@
+-    P/B - E2/A = -M ↔ P = jacobi E2 M A B := by
++    P / B - E2 / A = -M ↔ P = jacobi E2 M A B := by
+@@ -24 +44 @@
+-    -B/2*(E2*a/A^2 - P*b/B^2) = (b*(E2/A-M)-B*E2*a/A^2)/2 := by
++    -B / 2 * (E2 * a / A ^ 2 - P * b / B ^ 2) = (b * (E2 / A - M) - B * E2 * a / A ^ 2) / 2 := by
+@@ -33 +53 @@
+-    (hA : HasDerivAt A (-2*a) 0) (hB : HasDerivAt B (2*b) 0)
++    (hA : HasDerivAt A (-2 * a) 0) (hB : HasDerivAt B (2 * b) 0)
+@@ -35,2 +55,2 @@
+-    HasDerivAt (fun d => jacobi (K+M) M (A d) (B d)/K)
+-      (2*(a+b+a*(M/K))) 0 := by
++    HasDerivAt (fun d => jacobi (K + M) M (A d) (B d) / K)
++      (2 * (a + b + a * (M / K))) 0 := by
+@@ -50,5 +70,5 @@
+-    (light : ((1/2)*(2*k)-(1/2)*k-(1/2+0)*m)*U +
+-      fixedLoadTerm (1/2) 0 m k (2*k) (-1) 0 1 0 = 0)
+-    (matter : ((1/2)*(2*m)-(1/2)*k-(1/2+0)*m)*V +
+-      fixedLoadTerm (1/2) 0 m k (2*m) (-1) 0 1 0 = 0) :
+-    U/(4*k) = 0 ∧ V/(4*m) = 1+361/(722*m) := by
++    (light : ((1 / 2) * (2 * k) - (1 / 2) * k - (1 / 2 + 0) * m) * U +
++      fixedLoadTerm (1 / 2) 0 m k (2 * k) (-1) 0 1 0 = 0)
++    (matter : ((1 / 2) * (2 * m) - (1 / 2) * k - (1 / 2 + 0) * m) * V +
++      fixedLoadTerm (1 / 2) 0 m k (2 * m) (-1) 0 1 0 = 0) :
++    U / (4 * k) = 0 ∧ V / (4 * m) = 1 + 361 / (722 * m) := by
+@@ -66 +86 @@
+-    (hc : HasDerivAt C (-2*c) 0) (hr : HasDerivAt R (-2*m) 0)
++    (hc : HasDerivAt C (-2 * c) 0) (hr : HasDerivAt R (-2 * m) 0)
+@@ -69,2 +89,2 @@
+-    (shell : ∀ᶠ d in 𝓝 (0:ℝ), C d * P d + R d = E2) :
+-    E2 = K + M ∧ deriv P 0 / (2*K) = c + m/K := by
++    (shell : ∀ᶠ d in 𝓝 (0 : ℝ), C d * P d + R d = E2) :
++    E2 = K + M ∧ deriv P 0 / (2 * K) = c + m / K := by
+@@ -83 +103 @@
+-    (one : a+b+a*u = 1+u) (two : a+b+a*v = 1+v) :
++    (one : a + b + a * u = 1 + u) (two : a + b + a * v = 1 + v) :
+@@ -91 +111 @@
+-    ¬ ∃ a b : ℝ, a+b = 0 ∧ a+b+a*u = 1+u ∧ a+b+a*v = 1+v := by
++    ¬ ∃ a b : ℝ, a + b = 0 ∧ a + b + a * u = 1 + u ∧ a + b + a * v = 1 + v := by
+@@ -98 +118 @@
+-    ∃ a b : ℝ, a+b = 0 ∧ a+b+a*u = 1+u := by
++    ∃ a b : ℝ, a + b = 0 ∧ a + b + a * u = 1 + u := by
+@@ -105,3 +125,4 @@
+-  -(c*μ/b)*(Real.sqrt (b^2+z^2)-Real.sqrt (b^2+L^2) +
+-    (z+L)*L/Real.sqrt (b^2+L^2))
+-
++  -(c * μ / b) * (Real.sqrt (b ^ 2 + z ^ 2) - Real.sqrt (b ^ 2 + L ^ 2) +
++    (z + L) * L / Real.sqrt (b ^ 2 + L ^ 2))
++
++/-- Transverse slope of the weak-field ray profile with initial slope zero at `z = -L`. -/
+@@ -109 +130 @@
+-  -(c*μ/b)*(z/Real.sqrt (b^2+z^2)+L/Real.sqrt (b^2+L^2))
++  -(c * μ / b) * (z / Real.sqrt (b ^ 2 + z ^ 2) + L / Real.sqrt (b ^ 2 + L ^ 2))
+@@ -117 +138 @@
+-    HasDerivAt (heading c μ b L) (-(c*μ*b)/(Real.sqrt (b^2+z^2))^3) z := by
++    HasDerivAt (heading c μ b L) (-(c * μ * b) / (Real.sqrt (b ^ 2 + z ^ 2)) ^ 3) z := by
+@@ -144 +165 @@
+-    D (H U) + H (D U) = (H (D U) - E • D U) + (2*E) • D U := by
++    D (H U) + H (D U) = (H (D U) - E • D U) + (2 * E) • D U := by
+@@ -151 +172 @@
+-    heading c μ b L L = -(2*c*μ/b)*(L/Real.sqrt (b^2+L^2)) := by
++    heading c μ b L L = -(2 * c * μ / b) * (L / Real.sqrt (b ^ 2 + L ^ 2)) := by
+@@ -160,2 +181,2 @@
+-    (hy : HasDerivAt py (Py/(2*pz z)) z)
+-    (hz : HasDerivAt pz (Pz/(2*pz z)) z) :
++    (hy : HasDerivAt py (Py / (2 * pz z)) z)
++    (hz : HasDerivAt pz (Pz / (2 * pz z)) z) :
+@@ -163 +184 @@
+-      ((1+(py z/pz z)^2)*(Py-(py z/pz z)*Pz)/(2*P)) z := by
++      ((1 + (py z / pz z) ^ 2) * (Py - (py z / pz z) * Pz) / (2 * P)) z := by
+@@ -176,3 +197,3 @@
+-    HasDerivAt (fun μ => μ * (-(1+(slope μ)^2)*W μ*(y μ-slope μ*z) /
+-        (Real.sqrt ((y μ)^2+z^2))^3))
+-      (-(c*b)/(Real.sqrt (b^2+z^2))^3) 0 := by
++    HasDerivAt (fun μ => μ * (-(1 + (slope μ) ^ 2) * W μ * (y μ - slope μ * z) /
++        (Real.sqrt ((y μ) ^ 2 + z ^ 2)) ^ 3))
++      (-(c * b) / (Real.sqrt (b ^ 2 + z ^ 2)) ^ 3) 0 := by
+@@ -196 +217 @@
+-    ¬ ∃ I J : ℝ, I = 0 ∧ I+J*u = 1+u ∧ I+J*v = 1+v := by
++    ¬ ∃ I J : ℝ, I = 0 ∧ I + J * u = 1 + u ∧ I + J * v = 1 + v := by
+@@ -206 +227 @@
+-    (hs : ∀ z, HasDerivAt s (-(c*1*b)/(Real.sqrt (b^2+z^2))^3) z) :
++    (hs : ∀ z, HasDerivAt s (-(c * 1 * b) / (Real.sqrt (b ^ 2 + z ^ 2)) ^ 3) z) :
+@@ -230,3 +251,3 @@
+-      heading (a+h) 1 b L L = heading 0 1 b L L ∧
+-      heading (a+h+a*u) 1 b L L = heading (1+u) 1 b L L ∧
+-      heading (a+h+a*v) 1 b L L = heading (1+v) 1 b L L := by
++      heading (a + h) 1 b L L = heading 0 1 b L L ∧
++      heading (a + h + a * u) 1 b L L = heading (1 + u) 1 b L L ∧
++      heading (a + h + a * v) 1 b L L = heading (1 + v) 1 b L L := by
+--- a/LeanPool/C19OpticalMetric/Readout.lean
++++ b/LeanPool/C19OpticalMetric/Readout.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,4 @@
+-public import LeanMetric.Axial
++
++public import LeanPool.C19OpticalMetric.Dispersion
++
++/-! # Linear observations of two successive layers -/
+@@ -13 +29 @@
+-  U*(a*z*u-star a*oldU) + V*(b*z*v-star b*oldV)
++  U * (a * z * u - star a * oldU) + V * (b * z * v - star b * oldV)
+@@ -19,4 +35,4 @@
+-    (hU : a*(z*U) = A*U + C*V - star a*(star z*U))
+-    (hV : b*(z*V) = B*V + C*U - star b*(star z*V))
+-    (hu : a*nextU = A*u + C*v - star a*oldU)
+-    (hv : b*nextV = B*v + C*u - star b*oldV) :
++    (hU : a * (z * U) = A * U + C * V - star a * (star z * U))
++    (hV : b * (z * V) = B * V + C * U - star b * (star z * V))
++    (hu : a * nextU = A * u + C * v - star a * oldU)
++    (hv : b * nextV = B * v + C * u - star b * oldV) :
+@@ -38,2 +54,2 @@
+-    score a b z U V (a*(q*u)) 0 u 0 = U*u*(a*z-q) ∧
+-    score a b z U V 0 (b*(s*v)) 0 v = V*v*(b*z-s) := by
++    score a b z U V (a * (q * u)) 0 u 0 = U * u * (a * z - q) ∧
++    score a b z U V 0 (b * (s * v)) 0 v = V * v * (b * z - s) := by
+@@ -50 +66 @@
+-    score a b (circle x) U V (a*(q*u)) 0 u 0 ≠ 0 := by
++    score a b (circle x) U V (a * (q * u)) 0 u 0 ≠ 0 := by
+@@ -63 +79 @@
+-    score a b z U V 0 (b*((1+Complex.I*w)*v)) 0 v ≠ 0 := by
++    score a b z U V 0 (b * ((1 + Complex.I * w) * v)) 0 v ≠ 0 := by
+@@ -74 +90 @@
+-theorem no_cancellation (A B C : ℝ) (hc : C ≠ 0) (h : A*B-C^2 = 0) :
++theorem no_cancellation (A B C : ℝ) (hc : C ≠ 0) (h : A * B - C ^ 2 = 0) :
+--- a/LeanPool/C19OpticalMetric/Reference.lean
++++ b/LeanPool/C19OpticalMetric/Reference.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,4 @@
+-public import LeanMetric.Shared
++
++public import LeanPool.C19OpticalMetric.Shared
++
++/-! # Reference preparation for the C19 fields -/
+@@ -11,3 +27,9 @@
+-def radius0 : ℝ := 7565233/500000
+-def slope0 : ℝ := 15*(radius0^2-361)^4/19^8
+-def bath0 : ℝ := (slope0*radius0^2-radial (radius0^2))/(3/2*(1-slope0))
++def radius0 : ℝ := 7565233 / 500000
++
++/-- Derivative of the radial load at the squared reference amplitude `radius0 ^ 2`. -/
++def slope0 : ℝ := 15 * (radius0 ^ 2 - 361) ^ 4 / 19 ^ 8
++
++/-- Squared amplitude of the second field selected by the reference preparation law. -/
++def bath0 : ℝ := (slope0 * radius0 ^ 2 - radial (radius0 ^ 2)) / (3 / 2 * (1 - slope0))
++
++/-- Second-field amplitude in the reference preparation. -/
+@@ -15 +37,5 @@
+-def dt : ℝ := 1/19
++
++/-- Time step used in the reference preparation. -/
++def dt : ℝ := 1 / 19
++
++/-- First-field rotor in the reference preparation. -/
+@@ -16,0 +43,2 @@
++
++/-- Second-field rotor in the reference preparation. -/
+@@ -35,4 +63,4 @@
+-    unit alpha ∧ unit beta ∧ 1/2 < alpha.re ∧ 0 < alpha.im ∧
+-    1/2 < beta.re ∧ 0 < beta.im ∧
+-    alpha + star alpha = 2-(dt:ℂ)^2*massA radius0 pop0 ∧
+-    beta + star beta = 2-(dt:ℂ)^2*massB radius0 pop0 := by
++    unit alpha ∧ unit beta ∧ 1 / 2 < alpha.re ∧ 0 < alpha.im ∧
++    1 / 2 < beta.re ∧ 0 < beta.im ∧
++    alpha + star alpha = 2 - (dt : ℂ) ^ 2 * massA radius0 pop0 ∧
++    beta + star beta = 2 - (dt : ℂ) ^ 2 * massB radius0 pop0 := by
+@@ -52 +80 @@
+-    ∃ x z, 0 < x ∧ x < z ∧ z < Real.pi/2 ∧
++    ∃ x z, 0 < x ∧ x < z ∧ z < Real.pi / 2 ∧
+@@ -65 +93 @@
+-    alpha.re < 1 - dt^2*L/2 := by
++    alpha.re < 1 - dt ^ 2 * L / 2 := by
+--- a/LeanPool/C19OpticalMetric/Refinement.lean
++++ b/LeanPool/C19OpticalMetric/Refinement.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2,3 +15,3 @@
+-public import LeanMetric.MassSplit
+-public import LeanMetric.Reference
+-public import LeanMetric.Axial
++
++public import LeanPool.C19Core.C19Fourier
++public import LeanPool.C19OpticalMetric.Response
+@@ -5,0 +19,2 @@
++
++/-! # Isotropic limit of the weighted C19 spatial response -/
+@@ -9 +24 @@
+-open Filter Topology LeanDirac LeanGauge
++open Filter Topology LeanDirac
+@@ -14 +29 @@
+-def centered (t w : ℝ) := w^2 * Real.sinc (t*w/2)^2
++def centered (t w : ℝ) := w ^ 2 * Real.sinc (t * w / 2) ^ 2
+@@ -17 +32 @@
+-    t^2 * centered t w = 2*(1-Real.cos (t*w)) := by
++    t ^ 2 * centered t w = 2 * (1 - Real.cos (t * w)) := by
+@@ -35 +50 @@
+-    Tendsto (fun n => centered (t n) (w n)) atTop (𝓝 (W^2)) := by
++    Tendsto (fun n => centered (t n) (w n)) atTop (𝓝 (W ^ 2)) := by
+@@ -40,0 +56 @@
++/-- Projection of a C19 neighbor displacement onto the direction `(i, j, k)`. -/
+@@ -42 +58 @@
+-  i*c19Coord 0 b + j*c19Coord 1 b + k*c19Coord 2 b
++  c19PhaseAngle ![i, j, k] b
+@@ -44 +60 @@
+-/-- The directed C19 symbol in the convention of uniform_symbol. -/
++/-- The C19 transport symbol at the scaled momentum `a • (i, j, k)`. -/
+@@ -46 +62 @@
+-  ∑ b : C19Neighbor, c19Weight b * (2*(1-Real.cos (a * proj19 i j k b)))
++  c19TransportSymbol ![a * i, a * j, a * k]
+@@ -47,0 +64 @@
++/-- C19 spatial symbol divided by the squared scale, with an extension to zero scale. -/
+@@ -51,2 +68,2 @@
+-theorem raw_zoom (a i j k : ℝ) : raw19 a i j k = a^2 * zoom19 a i j k := by
+-  unfold raw19 zoom19
++theorem raw_zoom (a i j k : ℝ) : raw19 a i j k = a ^ 2 * zoom19 a i j k := by
++  unfold raw19 c19TransportSymbol zoom19
+@@ -56 +73,4 @@
+-  rw [← centered_exact, mul_left_comm]
++  have phase : c19PhaseAngle ![a * i, a * j, a * k] b = a * proj19 i j k b := by
++    simp [proj19, c19PhaseAngle, Fin.sum_univ_three]
++    ring
++  rw [c19Character, normSq_one_sub_exp_I, phase, ← centered_exact, mul_left_comm]
+@@ -58 +78 @@
+-theorem zoom_zero (i j k : ℝ) : zoom19 0 i j k = 12*(i^2+j^2+k^2) := by
++theorem zoom_zero (i j k : ℝ) : zoom19 0 i j k = 12 * (i ^ 2 + j ^ 2 + k ^ 2) := by
+@@ -60,3 +80,2 @@
+-  have e := Face.gradient_weight i j k
+-  rw [show (12:ℝ)*(i^2+j^2+k^2) = 2*(6*(i^2+j^2+k^2)) by ring, ← e, Finset.mul_sum]
+-  exact Finset.sum_congr rfl (fun _ _ => by ring)
++  rw [← c19_quadratic_symbol_is_phase_square_sum]
++  rfl
+@@ -66 +85 @@
+-    Tendsto (fun n => zoom19 (a n) i j k) atTop (𝓝 (12*(i^2+j^2+k^2))) := by
++    Tendsto (fun n => zoom19 (a n) i j k) atTop (𝓝 (12 * (i ^ 2 + j ^ 2 + k ^ 2))) := by
+@@ -78 +97 @@
+-    (shell : ∀ n, centered (t n) (w n) = M+B*raw19 (a n) i j k) :
++    (shell : ∀ n, centered (t n) (w n) = M + B * raw19 (a n) i j k) :
+@@ -80,2 +99,2 @@
+-    Tendsto (fun n => M+(centered (t n) (w n)-M)/a n^2) atTop
+-      (𝓝 (M+B*(12*(i^2+j^2+k^2)))) := by
++    Tendsto (fun n => M + (centered (t n) (w n) - M) / a n ^ 2) atTop
++      (𝓝 (M + B * (12 * (i ^ 2 + j ^ 2 + k ^ 2)))) := by
+@@ -98 +117 @@
+-      atTop (𝓝 (12*(i^2+j^2+k^2)*stiffness R P u v)) := by
++      atTop (𝓝 (12 * (i ^ 2 + j ^ 2 + k ^ 2) * stiffness R P u v)) := by
+@@ -114,2 +133,2 @@
+-    (∃ c : ℝ, ∀ u v : ℝ, 12*stiffness R P u v = c*(u^2+v^2)) ↔
+-      P = 0 ∧ R^2 = 361 := by
++    (∃ c : ℝ, ∀ u v : ℝ, 12 * stiffness R P u v = c * (u ^ 2 + v ^ 2)) ↔
++      P = 0 ∧ R ^ 2 = 361 := by
+@@ -127,4 +146,5 @@
+-    (hw : Tendsto w atTop (𝓝 W)) (nz : ∀ n, a n ≠ 0)
+-    (shell : ∀ n, centered (t n) (w n) = M+B*raw19 (a n) i j k) :
+-    W^2 = M :=
+-  tendsto_nhds_unique (centered_limit ht hw) (nativeAndZoom i j k M B ha nz shell).1
++    (hw : Tendsto w atTop (𝓝 W))
++    (shell : ∀ n, centered (t n) (w n) = M + B * raw19 (a n) i j k) :
++    W ^ 2 = M := by
++  apply tendsto_nhds_unique (centered_limit ht hw)
++  simpa [shell] using ((spatial_refinement ha i j k).1.const_mul B).const_add M
+@@ -137,5 +157,5 @@
+-    (hm : ∀ n, centered (t n) (matter n) = 361+raw19 (a n) i j k) :
+-    Tendsto (fun n => centered (t n) (light n)/a n^2) atTop
+-      (𝓝 (12*(i^2+j^2+k^2))) ∧
+-    Tendsto (fun n => 361+(centered (t n) (matter n)-361)/a n^2) atTop
+-      (𝓝 (361+12*(i^2+j^2+k^2))) := by
++    (hm : ∀ n, centered (t n) (matter n) = 361 + raw19 (a n) i j k) :
++    Tendsto (fun n => centered (t n) (light n) / a n ^ 2) atTop
++      (𝓝 (12 * (i ^ 2 + j ^ 2 + k ^ 2))) ∧
++    Tendsto (fun n => 361 + (centered (t n) (matter n) - 361) / a n ^ 2) atTop
++      (𝓝 (361 + 12 * (i ^ 2 + j ^ 2 + k ^ 2))) := by
+--- a/LeanPool/C19OpticalMetric/Regulation.lean
++++ b/LeanPool/C19OpticalMetric/Regulation.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,4 @@
+-public import LeanMetric.Symbolic
++
++public import LeanPool.C19OpticalMetric.Response
++
++/-! # The normalized characteristic polynomial -/
+@@ -10 +26 @@
+-def shell (x z f : ℝ) := (f-1)*(f-x)-z*f
++def shell (x z f : ℝ) := (f - 1) * (f - x) - z * f
+@@ -13,2 +29,2 @@
+-    shell (r^2/361) (p^2/361) f = poly r p f := by
+-  unfold shell poly
++    shell (r ^ 2 / 361) (p ^ 2 / 361) f = poly r p f := by
++  unfold shell poly m11 m22 mix
+@@ -21 +37 @@
+-    F < f ↔ (X-x)*(f-1) < (z-Z)*f := by
++    F < f ↔ (X - x) * (f - 1) < (z - Z) * f := by
+@@ -39 +55 @@
+-  z*(3/2)*(1-15*(x-1)^4)=15*(x-1)^4*x-3*(x-1)^5
++  z * (3 / 2) * (1 - 15 * (x - 1) ^ 4) = 15 * (x - 1) ^ 4 * x - 3 * (x - 1) ^ 5
+@@ -41,2 +57,5 @@
+-def numerator (x : ℝ) := 2*(1-x)^3*(1+4*x)
+-def denominator (x : ℝ) := 1-15*(1-x)^4
++/-- Numerator factor in the prepared density law after removing the factor `1 - x`. -/
++def numerator (x : ℝ) := 2 * (1 - x) ^ 3 * (1 + 4 * x)
++
++/-- Denominator in the prepared density law as a function of the first density `x`. -/
++def denominator (x : ℝ) := 1 - 15 * (1 - x) ^ 4
+@@ -45 +64 @@
+-    z*denominator x = (1-x)*numerator x := by
++    z * denominator x = (1 - x) * numerator x := by
+@@ -50 +69 @@
+-theorem denom_pos {x : ℝ} (lx : 225/361 ≤ x) (ux : x ≤ 1) :
++theorem denom_pos {x : ℝ} (lx : 225 / 361 ≤ x) (ux : x ≤ 1) :
+@@ -57 +76 @@
+-theorem decreasing : StrictAntiOn numerator (Set.Icc (225/361:ℝ) 1) := by
++theorem decreasing : StrictAntiOn numerator (Set.Icc (225 / 361 : ℝ) 1) := by
+@@ -72 +91 @@
+-theorem occupancy {x z X Z : ℝ} (lx : 225/361 ≤ x) (lt : x < X) (uX : X < 1)
++theorem occupancy {x z X Z : ℝ} (lx : 225 / 361 ≤ x) (lt : x < X) (uX : X < 1)
+@@ -74 +93 @@
+-    Z*(1-x) < z*(1-X) := by
++    Z * (1 - x) < z * (1 - X) := by
+@@ -94 +113 @@
+-    (lx : 225/361 ≤ x) (lt : x < X) (uX : X < 1)
++    (lx : 225 / 361 ≤ x) (lt : x < X) (uX : X < 1)
+--- a/LeanPool/C19OpticalMetric/Response.lean
++++ b/LeanPool/C19OpticalMetric/Response.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2,2 +15,5 @@
+-public import LeanGauge.StencilLimit
+-public import LeanGauge.Obstruction
++
++public import LeanPool.C19Gauge.StencilLimit
++public import LeanPool.C19Gauge.Obstruction
++
++/-! # Transverse stiffness and inertia from the two-field action -/
+@@ -17 +33 @@
+-      w/2 * (Complex.normSq u + Complex.normSq (u*p-r*v)/361) := by
++      w / 2 * (Complex.normSq u + Complex.normSq (u * p - r * v) / 361) := by
+@@ -22 +38,2 @@
+-def stiffness (r p u v : ℝ) := u^2 + (p*u-r*v)^2/361
++/-- Transverse bond stiffness from the spring and exterior-area terms on an aligned background. -/
++def stiffness (r p u v : ℝ) := u ^ 2 + (p * u - r * v) ^ 2 / 361
+@@ -27 +44 @@
+-    let s := pair (a*r) (b*p) (a*u) (b*v)
++    let s := pair (a * r) (b * p) (a * u) (b * v)
+@@ -29 +46 @@
+-      w/2 * stiffness r p u v := by
++      w / 2 * stiffness r p u v := by
+@@ -35,2 +52,2 @@
+-    kinetic 1 (⟨fun _ : Unit => ![v,0,0], fun _ => ![u,0,0]⟩ : Velocity Unit)
+-      = (u^2+v^2)/2 := by
++    kinetic 1 (⟨fun _ : Unit => ![v, 0, 0], fun _ => ![u, 0, 0]⟩ : Velocity Unit)
++      = (u ^ 2 + v ^ 2) / 2 := by
+@@ -43,3 +60,3 @@
+-      stiffness r p (u * (x*c19Coord 0 n + y*c19Coord 1 n + z*c19Coord 2 n))
+-        (v * (x*c19Coord 0 n + y*c19Coord 1 n + z*c19Coord 2 n))) =
+-    6 * (x^2+y^2+z^2) * stiffness r p u v := by
++      stiffness r p (u * (x * c19Coord 0 n + y * c19Coord 1 n + z * c19Coord 2 n))
++        (v * (x * c19Coord 0 n + y * c19Coord 1 n + z * c19Coord 2 n))) =
++    6 * (x ^ 2 + y ^ 2 + z ^ 2) * stiffness r p u v := by
+@@ -55,2 +72,2 @@
+-    (∃ c : ℝ, ∀ u v : ℝ, stiffness r p u v = c*(u^2+v^2)) ↔
+-      p = 0 ∧ r^2 = 361 := by
++    (∃ c : ℝ, ∀ u v : ℝ, stiffness r p u v = c * (u ^ 2 + v ^ 2)) ↔
++      p = 0 ∧ r ^ 2 = 361 := by
+@@ -73,0 +91,9 @@
++/-- First diagonal coefficient of the transverse spatial response at background amplitude `p`. -/
++def m11 (p : ℝ) := 1 + p ^ 2 / 361
++
++/-- Second diagonal coefficient of the transverse spatial response at background amplitude `r`. -/
++def m22 (r : ℝ) := r ^ 2 / 361
++
++/-- Coupling coefficient of the transverse spatial response at background amplitudes `r` and `p`. -/
++def mix (r p : ℝ) := p * r / 361
++
+@@ -75 +101 @@
+-def poly (r p s : ℝ) := (1+p^2/361-s)*(r^2/361-s) - (p*r/361)^2
++def poly (r p s : ℝ) := (m11 p - s) * (m22 r - s) - (mix r p) ^ 2
+@@ -78 +104 @@
+-    0 < poly r p 0 ∧ poly r p 1 < 0 ∧ 0 < poly r p (1+(p^2+r^2)/361) := by
++    0 < poly r p 0 ∧ poly r p 1 < 0 ∧ 0 < poly r p (1 + (p ^ 2 + r ^ 2) / 361) := by
+@@ -81 +107 @@
+-  unfold poly
++  unfold poly m11 m22 mix
+@@ -87,2 +113,3 @@
+-    stiffness r p u v = (1+p^2/361)*u^2 - 2*(p*r/361)*u*v + (r^2/361)*v^2 := by
+-  unfold stiffness
++    stiffness r p u v =
++      m11 p * u ^ 2 - 2 * mix r p * u * v + m22 r * v ^ 2 := by
++  unfold stiffness m11 m22 mix
+@@ -93 +120 @@
+-      a*b = (r/19)^2 := by
++      a * b = (r / 19) ^ 2 := by
+@@ -100 +127 @@
+-    unfold poly at *
++    unfold poly m11 m22 mix at ea ⊢
+@@ -110 +137 @@
+-    unfold poly at e
++    unfold poly m11 m22 mix at e
+--- a/LeanPool/C19OpticalMetric/Rotation.lean
++++ b/LeanPool/C19OpticalMetric/Rotation.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,4 @@
+-public import LeanMetric.Tangent
++
++public import LeanPool.C19OpticalMetric.Tangent
++
++/-! # Changing to a rotating frame -/
+@@ -10 +26,4 @@
+-def dress (a u : S → ℂ) := fun i => a i*u i
++/-- Pointwise multiplication of an amplitude field by its site phases. -/
++def dress (a u : S → ℂ) := fun i => a i * u i
++
++/-- Condition that a complex phase has modulus one. -/
+@@ -12,0 +32 @@
++/-- Lattice Laplacian on a phase-dressed field transported back by the conjugate local phase. -/
+@@ -19 +39 @@
+-      (star (a i)*a (G.neighbor i n)*f (G.neighbor i n) - f i) := by
++      (star (a i) * a (G.neighbor i n) * f (G.neighbor i n) - f i) := by
+@@ -29,0 +50 @@
++/-- Linearized transverse force expressed in the rotating frame of the two background fields. -/
+@@ -33,2 +54,2 @@
+-    (fun i => transport G a u i + j i * star (p i)/361 - (loadR (r i) (p i) 0 0 : ℂ)*u i)
+-    (fun i => -j i * star (r i)/361 - (loadP (r i) (p i) 0 0 : ℂ)*v i)
++    (fun i => transport G a u i + j i * star (p i) / 361 - (loadR (r i) (p i) 0 0 : ℂ) * u i)
++    (fun i => -j i * star (r i) / 361 - (loadP (r i) (p i) 0 0 : ℂ) * v i)
+@@ -40,2 +61,2 @@
+-    star (a i)*F.chi i 0 = (rotating G a b r p u v).chi i 0 ∧
+-    star (b i)*F.psi i 0 = (rotating G a b r p u v).psi i 0 := by
++    star (a i) * F.chi i 0 = (rotating G a b r p u v).chi i 0 ∧
++    star (b i) * F.psi i 0 = (rotating G a b r p u v).psi i 0 := by
+@@ -58 +79 @@
+-theorem unit_pow {z : ℂ} (h : unit z) (n : ℕ) : unit (z^n) := by
++theorem unit_pow {z : ℂ} (h : unit z) (n : ℕ) : unit (z ^ n) := by
+@@ -61,0 +83 @@
++/-- Complex phase factor for the discrete oscillator with time step `h` and local load `k`. -/
+@@ -63 +85 @@
+-  ⟨1-h^2*k/2, h*Real.sqrt (k*(1-h^2*k/4))⟩
++  ⟨1 - h ^ 2 * k / 2, h * Real.sqrt (k * (1 - h ^ 2 * k / 4))⟩
+@@ -65,2 +87,2 @@
+-theorem rotor_laws (h k : ℝ) (hs : 0 ≤ k*(1-h^2*k/4)) :
+-    unit (rotor h k) ∧ rotor h k + star (rotor h k) = 2-(h:ℂ)^2*k := by
++theorem rotor_laws (h k : ℝ) (hs : 0 ≤ k * (1 - h ^ 2 * k / 4)) :
++    unit (rotor h k) ∧ rotor h k + star (rotor h k) = 2 - (h : ℂ) ^ 2 * k := by
+@@ -77,2 +99,2 @@
+-    star (z^(n+1)) * (2*(z^(n+1)*y)-z^n*x+(h:ℂ)^2*f) =
+-      2*y-star z*x+(h:ℂ)^2*(star (z^(n+1))*f) := by
++    star (z ^ (n + 1)) * (2 * (z ^ (n + 1) * y) - z ^ n * x + (h : ℂ) ^ 2 * f) =
++      2 * y - star z * x + (h : ℂ) ^ 2 * (star (z ^ (n + 1)) * f) := by
+--- a/LeanPool/C19OpticalMetric/Scaling.lean
++++ b/LeanPool/C19OpticalMetric/Scaling.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,4 @@
+-public import LeanMetric.Wave
++
++public import LeanPool.C19OpticalMetric.Dispersion
++
++/-! # Rescaling the rotating determinant -/
+@@ -9,0 +26 @@
++/-- Leading determinant after the phase increment and spatial scale tend to zero together. -/
+@@ -11 +28 @@
+-  (2*a.im*y-m11 p)*(2*b.im*y-m22 r) - mix r p ^ 2
++  (2 * a.im * y - m11 p) * (2 * b.im * y - m22 r) - mix r p ^ 2
+@@ -14 +31 @@
+-    Tendsto (fun t => (t⁻¹:ℝ)^2 * det a b r p t (t*y)) (𝓝[>] 0)
++    Tendsto (fun t => (t⁻¹ : ℝ) ^ 2 * det a b r p t (t * y)) (𝓝[>] 0)
+@@ -65 +82 @@
+-      ∀ᶠ t in 𝓝[>] (0:ℝ), ∃ x z, t*l < x ∧ x < t*m ∧ t*m < z ∧ z < t*u ∧
++      ∀ᶠ t in 𝓝[>] (0 : ℝ), ∃ x z, t * l < x ∧ x < t * m ∧ t * m < z ∧ z < t * u ∧
+--- a/LeanPool/C19OpticalMetric/Shared.lean
++++ b/LeanPool/C19OpticalMetric/Shared.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,5 @@
+-public import LeanMetric.Readout
++
++public import LeanPool.C19OpticalMetric.Branches
++public import LeanPool.C19OpticalMetric.Readout
++
++/-! # Diagonal terms of the coupled response -/
+@@ -9,0 +27 @@
++/-- First-field diagonal recurrence coefficient at spatial eigenvalue `L`. -/
+@@ -11 +29,3 @@
+-  2-(h:ℂ)^2*(massA r p+L*m11 p:ℝ)
++  2 - (h : ℂ) ^ 2 * (massA r p + L * m11 p : ℝ)
++
++/-- Second-field diagonal recurrence coefficient at spatial eigenvalue `L`. -/
+@@ -13,2 +33,4 @@
+-  2-(h:ℂ)^2*(massB r p+L*m22 r:ℝ)
+-def coupling (h r p L : ℝ) : ℂ := ↑(h^2*L*mix r p)
++  2 - (h : ℂ) ^ 2 * (massB r p + L * m22 r : ℝ)
++
++/-- Off-diagonal coefficient of the coupled recurrence at spatial eigenvalue `L`. -/
++def coupling (h r p L : ℝ) : ℂ := ↑(h ^ 2 * L * mix r p)
+@@ -19 +41 @@
+-  det a b r p (h^2*L) x = 0 ∧
++  det a b r p (h ^ 2 * L) x = 0 ∧
+@@ -22,2 +44,2 @@
+-      a*nextU = diagonalA h r p L*u + coupling h r p L*v - star a*oldU →
+-      b*nextV = diagonalB h r p L*v + coupling h r p L*u - star b*oldV →
++      a * nextU = diagonalA h r p L * u + coupling h r p L * v - star a * oldU →
++      b * nextV = diagonalB h r p L * v + coupling h r p L * u - star b * oldV →
+@@ -27 +49 @@
+-      score a b (circle x) U V (a*(q*u)) 0 u 0 ≠ 0) ∧
++      score a b (circle x) U V (a * (q * u)) 0 u 0 ≠ 0) ∧
+@@ -29 +51 @@
+-      score a b (circle x) U V 0 (b*((1+Complex.I*w)*v)) 0 v ≠ 0)
++      score a b (circle x) U V 0 (b * ((1 + Complex.I * w) * v)) 0 v ≠ 0)
+@@ -33,5 +55,7 @@
+-    (ha : a + star a = 2-(h:ℂ)^2*massA r p)
+-    (hb : b + star b = 2-(h:ℂ)^2*massB r p)
+-    (nz : h^2*L*mix r p ≠ 0)
+-    (e : det a b r p (h^2*L) x = 0) : Seen a b h r p L x := by
+-  obtain ⟨U,V,u,v,ea,eb⟩ := amplitudes a b r p x h L ha hb nz e
++    (ha : a + star a = 2 - (h : ℂ) ^ 2 * massA r p)
++    (hb : b + star b = 2 - (h : ℂ) ^ 2 * massB r p)
++    (nz : h ^ 2 * L * mix r p ≠ 0)
++    (e : det a b r p (h ^ 2 * L) x = 0) : Seen a b h r p L x := by
++  obtain ⟨U,V,u,v,rows⟩ := amplitudes a b r p x h L ha hb nz e
++  rcases rows with ⟨ea, eb⟩
++  unfold RotatingRow at ea eb
+@@ -59,7 +83,8 @@
+-    (ua : unit a) (ub : unit b) (ar : 1/2 < a.re) (ai : 0 < a.im)
+-    (br : 1/2 < b.re) (bi : 0 < b.im)
+-    (ha : a + star a = 2-(h:ℂ)^2*massA r p)
+-    (hb : b + star b = 2-(h:ℂ)^2*massB r p)
+-    (hr : 0 < r) (hp : 0 < p) (ht : 0 < h^2*L)
+-    (d : h^2*L*m11 p < 1/2) (e : h^2*L*m22 r < 1/2) (c : h^2*L*mix r p < 1/2) :
+-    ∃ x z, 0 < x ∧ x < z ∧ z < Real.pi/2 ∧ Seen a b h r p L x ∧ Seen a b h r p L z := by
++    (ua : unit a) (ub : unit b) (ar : 1 / 2 < a.re) (ai : 0 < a.im)
++    (br : 1 / 2 < b.re) (bi : 0 < b.im)
++    (ha : a + star a = 2 - (h : ℂ) ^ 2 * massA r p)
++    (hb : b + star b = 2 - (h : ℂ) ^ 2 * massB r p)
++    (hr : 0 < r) (hp : 0 < p) (ht : 0 < h ^ 2 * L)
++    (d : h ^ 2 * L * m11 p < 1 / 2) (e : h ^ 2 * L * m22 r < 1 / 2)
++    (c : h ^ 2 * L * mix r p < 1 / 2) :
++    ∃ x z, 0 < x ∧ x < z ∧ z < Real.pi / 2 ∧ Seen a b h r p L x ∧ Seen a b h r p L z := by
+--- a/LeanPool/C19OpticalMetric/Spatial.lean
++++ b/LeanPool/C19OpticalMetric/Spatial.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2,2 +15,5 @@
+-public import LeanMetric.Variation
+-public import LeanGauge.FaceForce
++
++public import LeanPool.C19OpticalMetric.Variation
++public import LeanPool.C19Gauge.FaceForce
++
++/-! # Spatial variation of directed bonds -/
+@@ -36,4 +52,8 @@
+-  simp [lap, term, dotC, Complex.mul_re, Complex.re_sum,
+-    Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib,
+-    ← Finset.sum_neg_distrib]
+-  first | ring1 | (apply Finset.sum_congr rfl; intro n _; ring)
++  simp only [dotC, RCLike.star_def, Complex.mul_re, Complex.sub_re, Complex.conj_re,
++    Complex.sub_im, Complex.conj_im, mul_neg, sub_neg_eq_add, ← Finset.sum_add_distrib,
++    lap, Finset.mul_sum, Finset.sum_mul, Complex.re_sum, Complex.re_ofNat, Complex.ofReal_re,
++    Complex.ofReal_im, zero_mul, sub_zero, Complex.im_ofNat, Complex.mul_im, add_zero,
++    ← Finset.sum_neg_distrib, neg_add_rev, term]
++  apply Finset.sum_congr rfl
++  intro n _
++  ring
+@@ -40,0 +61 @@
++/-- First variation of the complex area component under the state variation `d`. -/
+@@ -42 +63 @@
+-  d.chi i 0*p i - d.chi i 2*v i + (u i*d.psi i 2 - r i*d.psi i 0)
++  d.chi i 0 * p i - d.chi i 2 * v i + (u i * d.psi i 2 - r i * d.psi i 0)
+@@ -56,0 +78 @@
++/-- Site-potential load of the first field, including its nonlinear radial contribution. -/
+@@ -58,0 +81,2 @@
++
++/-- Site-potential load of the second field, equal to the total local squared amplitude. -/
+--- a/LeanPool/C19OpticalMetric/Symbolic.lean
++++ b/LeanPool/C19OpticalMetric/Symbolic.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2,3 +15,5 @@
+-public import LeanMetric.Transport
+-public import LeanMetric.History
+-public import LeanGauge.Noether
++
++public import LeanPool.C19OpticalMetric.Clock
++public import LeanPool.C19OpticalMetric.Transport
++
++/-! # Local density identities -/
+@@ -11,2 +26,2 @@
+-/- A local density invariant. The two area gradients need not be aligned. -/
+-def quad (x z a t : ℝ) := t^2 - (1+x+z)*t + x + a
++/-- A local density invariant. The two area gradients need not be aligned. -/
++def quad (x z a t : ℝ) := t ^ 2 - (1 + x + z) * t + x + a
+@@ -15,2 +30,2 @@
+-    quad (r^2/361) (p^2/361) 0 t = poly r p t := by
+-  unfold quad poly
++    quad (r ^ 2 / 361) (p ^ 2 / 361) 0 t = poly r p t := by
++  unfold quad poly m11 m22 mix
+@@ -21,2 +36,2 @@
+-      (∀ t, quad (r^2/361) (p^2/361) 0 t = (t-l)*(t-f)) ∧
+-      l*f = clock r ^ 2 ∧ l+f = 1+(r^2+p^2)/361 := by
++      (∀ t, quad (r ^ 2 / 361) (p ^ 2 / 361) 0 t = (t - l) * (t - f)) ∧
++      l * f = clock r ^ 2 ∧ l + f = 1 + (r ^ 2 + p ^ 2) / 361 := by
+@@ -28 +43 @@
+-    unfold poly at el ef
++    unfold poly m11 m22 mix at el ef
+@@ -38 +53 @@
+-    (fac : ∀ s, quad x z 0 s = (s-l)*(s-f)) (h : quad x z a t = 0) :
++    (fac : ∀ s, quad x z 0 s = (s - l) * (s - f)) (h : quad x z a t = 0) :
+@@ -51,2 +66,2 @@
+-    (lf : l*f = x) (sum : l+f = 1+x+z) (uv : u*v = x+a) :
+-    x = l*f ∧ z = (1-l)*(f-1) ∧ a = u*v-l*f := by
++    (lf : l * f = x) (sum : l + f = 1 + x + z) (uv : u * v = x + a) :
++    x = l * f ∧ z = (1 - l) * (f - 1) ∧ a = u * v - l * f := by
+@@ -59,3 +74,3 @@
+-    (prod : a*b = g^2*(l*f)) :
+-    ((a/l)/g)*((b/f)/g) = 1 ∧
+-    ∀ k : ℝ, 0 < k → ((a/l)/k)*((b/f)/k) = 1 → k = g := by
++    (prod : a * b = g ^ 2 * (l * f)) :
++    ((a / l) / g) * ((b / f) / g) = 1 ∧
++    ∀ k : ℝ, 0 < k → ((a / l) / k) * ((b / f) / k) = 1 → k = g := by
+@@ -75 +90 @@
+-    N^2/B = N ↔ B = N := by
++    N ^ 2 / B = N ↔ B = N := by
+@@ -81 +96 @@
+-    (M/r)/(M/(k*r)) = k ∧ (M/r^2)/(M/(k*r)^2) = k^2 := by
++    (M / r) / (M / (k * r)) = k ∧ (M / r ^ 2) / (M / (k * r) ^ 2) = k ^ 2 := by
+@@ -87 +102 @@
+-    (a+h*x+u) - (a+h*x+v) = u-v := by ring
++    (a + h * x + u) - (a + h * x + v) = u - v := by ring
+@@ -90 +105 @@
+-    a+h*x+u = A+H*x+(u+(a-A)+(h-H)*x) := by ring
++    a + h * x + u = A + H * x + (u + (a - A) + (h - H) * x) := by ring
+@@ -93 +108 @@
+-    (y-z)*(a+h*x)+(z-x)*(a+h*y)+(x-y)*(a+h*z)=0 := by ring
++    (y - z) * (a + h * x) + (z - x) * (a + h * y) + (x - y) * (a + h * z) = 0 := by ring
+@@ -97,2 +112,2 @@
+-    (hx : a = A+B*x) (hy : b = A+B*y) :
+-    A = (x*b-y*a)/(x-y) ∧ B = (a-b)/(x-y) := by
++    (hx : a = A + B * x) (hy : b = A + B * y) :
++    A = (x * b - y * a) / (x - y) ∧ B = (a - b) / (x - y) := by
+@@ -108,5 +123,5 @@
+-    (roots : l+f = 1+y+z) (sep : l < f)
+-    (low : (2*l-(1+y+z))*u = (y+z)*l-y)
+-    (high : (2*f-(1+y+z))*v = (y+z)*f-y)
+-    (same : u=v) :
+-    x^2*(1-s)*u < y*(x+z) := by
++    (roots : l + f = 1 + y + z) (sep : l < f)
++    (low : (2 * l - (1 + y + z)) * u = (y + z) * l - y)
++    (high : (2 * f - (1 + y + z)) * v = (y + z) * f - y)
++    (same : u = v) :
++    x ^ 2 * (1 - s) * u < y * (x + z) := by
+--- a/LeanPool/C19OpticalMetric/Tangent.lean
++++ b/LeanPool/C19OpticalMetric/Tangent.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,4 @@
+-public import LeanMetric.Force
++
++public import LeanPool.C19OpticalMetric.Force
++
++/-! # Transverse variations about an aligned background -/
+@@ -9,0 +26 @@
++/-- Linearized force on transverse perturbations of an aligned background. -/
+@@ -13,2 +30,2 @@
+-    (fun i => lap G u i + j i * star (p i)/361 - (loadR (r i) (p i) 0 0 : ℂ)*u i)
+-    (fun i => -j i * star (r i)/361 - (loadP (r i) (p i) 0 0 : ℂ)*v i)
++    (fun i => lap G u i + j i * star (p i) / 361 - (loadR (r i) (p i) 0 0 : ℂ) * u i)
++    (fun i => -j i * star (r i) / 361 - (loadP (r i) (p i) 0 0 : ℂ) * v i)
+@@ -15,0 +33 @@
++/-- Componentwise derivative of a state-valued curve at parameter zero. -/
+@@ -22 +40 @@
+-    lap G (scale t f) i = (t:ℂ)*lap G f i := by
++    lap G (scale t f) i = (t : ℂ) * lap G f i := by
+@@ -29 +47 @@
+-theorem ray (x : ℂ) : HasDerivAt (fun t : ℝ => (t:ℂ)*x) x 0 := by
++theorem ray (x : ℂ) : HasDerivAt (fun t : ℝ => (t : ℂ) * x) x 0 := by
+@@ -33,2 +51,2 @@
+-    HasDerivAt (fun t : ℝ => (loadR r p (t*u) (t*v) : ℂ)) 0 0 ∧
+-    HasDerivAt (fun t : ℝ => (loadP r p (t*u) (t*v) : ℂ)) 0 0 := by
++    HasDerivAt (fun t : ℝ => (loadR r p (t * u) (t * v) : ℂ)) 0 0 ∧
++    HasDerivAt (fun t : ℝ => (loadP r p (t * u) (t * v) : ℂ)) 0 0 := by
+@@ -71,0 +90 @@
++/-- Linearized Verlet update of the two transverse fields from successive input layers. -/
+@@ -74,2 +93,2 @@
+-  fields 0 0 (fun i => 2*u i - oldU i + (h:ℂ)^2 * a.chi i 0)
+-    (fun i => 2*v i - oldV i + (h:ℂ)^2 * a.psi i 0)
++  fields 0 0 (fun i => 2 * u i - oldU i + (h : ℂ) ^ 2 * a.chi i 0)
++    (fun i => 2 * v i - oldV i + (h : ℂ) ^ 2 * a.psi i 0)
+--- a/LeanPool/C19OpticalMetric/Transport.lean
++++ b/LeanPool/C19OpticalMetric/Transport.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,6 @@
+-public import LeanMetric.Occupied
++
++public import Mathlib.Analysis.Calculus.Deriv.Mul
++public import Mathlib.Analysis.Calculus.Deriv.Pow
++public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
++
++/-! # Relative phase on lattice links -/
+@@ -19 +37 @@
+-    star e * (a - e*(p*F - r*U)) = star e*a - p*F + r*U := by
++    star e * (a - e * (p * F - r * U)) = star e * a - p * F + r * U := by
+@@ -28,2 +46,2 @@
+-    (dp : HasDerivAt p (-L+t*w*d*y) t) :
+-    HasDerivAt (fun s => p s - s*w*d*g s) (-L-w*d*g t) t := by
++    (dp : HasDerivAt p (-L + t * w * d * y) t) :
++    HasDerivAt (fun s => p s - s * w * d * g s) (-L - w * d * g t) t := by
+@@ -36,2 +54,2 @@
+-theorem phaseSplit (m T U W H a d flux : ℝ) (hm : m = d*a) :
+-    m*U^2 + flux + d*(W/H*T-a*U^2) = flux + d*W/H*T := by
++theorem phaseSplit (m T U W H a d flux : ℝ) (hm : m = d * a) :
++    m * U ^ 2 + flux + d * (W / H * T - a * U ^ 2) = flux + d * W / H * T := by
+@@ -44,2 +62,2 @@
+-    (root : ∀ᶠ s in 𝓝 (1:ℝ), f s ^ 2 - (1 + s*(y+z))*f s + s*y = 0) :
+-    (2*f 1-(1+y+z))*w = (y+z)*f 1-y := by
++    (root : ∀ᶠ s in 𝓝 (1 : ℝ), f s ^ 2 - (1 + s * (y + z)) * f s + s * y = 0) :
++    (2 * f 1 - (1 + y + z)) * w = (y + z) * f 1 - y := by
+@@ -54,4 +72,4 @@
+-theorem crossing {x z l f u v : ℝ} (roots : l+f = 1+x+z) (sep : l < f)
+-    (low : (2*l-(1+x+z))*u = (x+z)*l-x)
+-    (high : (2*f-(1+x+z))*v = (x+z)*f-x) :
+-    u = v ↔ (x+z)^2-x+z = 0 := by
++theorem crossing {x z l f u v : ℝ} (roots : l + f = 1 + x + z) (sep : l < f)
++    (low : (2 * l - (1 + x + z)) * u = (x + z) * l - x)
++    (high : (2 * f - (1 + x + z)) * v = (x + z) * f - x) :
++    u = v ↔ (x + z) ^ 2 - x + z = 0 := by
+@@ -66 +84 @@
+-    (fit : ∀ᶠ x in 𝓝[≥] (0:ℝ), f x = g x) : a = b := by
++    (fit : ∀ᶠ x in 𝓝[≥] (0 : ℝ), f x = g x) : a = b := by
+--- a/LeanPool/C19OpticalMetric/Variation.lean
++++ b/LeanPool/C19OpticalMetric/Variation.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2 +15,4 @@
+-public import LeanMetric.Clock
++
++public import LeanPool.C19OpticalMetric.Clock
++/-! # First variations of the coupling energy -/
++
+@@ -8,0 +25 @@
++/-- Real inner product on complex amplitudes. -/
+@@ -9,0 +27,2 @@
++
++/-- Target-minus-source difference of a complex field across a directed bond. -/
+@@ -11 +30,3 @@
+-def area (r p u v : S → ℂ) := fun i => u i*p i - r i*v i
++
++/-- Complex exterior-area component of the two fields in the retained coordinates. -/
++def area (r p u v : S → ℂ) := fun i => u i * p i - r i * v i
+@@ -18 +39 @@
+-      e.weight/361 * dotC (jump (area r p u v) e) (jump (area r p a b) e) +
++      e.weight / 361 * dotC (jump (area r p u v) e) (jump (area r p a b) e) +
+@@ -26 +47,2 @@
+-def radial (y : ℝ) := 3*(y-361)^5/19^8
++/-- Radial part of the first-field site load as a function of its squared amplitude. -/
++def radial (y : ℝ) := 3 * (y - 361) ^ 5 / 19 ^ 8
+@@ -27,0 +50 @@
++/-- Linearization of the site-potential first variation in the transverse amplitudes. -/
+@@ -29,2 +52,2 @@
+-  (radial (Complex.normSq r) + Complex.normSq p)*dotC u a +
+-    (Complex.normSq r + Complex.normSq p)*dotC v b
++  (radial (Complex.normSq r) + Complex.normSq p) * dotC u a +
++    (Complex.normSq r + Complex.normSq p) * dotC v b
+@@ -36 +59 @@
+-      (Complex.normSq (p i) + Complex.normSq (v i)))*dotC (u i) (a i) +
++      (Complex.normSq (p i) + Complex.normSq (v i))) * dotC (u i) (a i) +
+@@ -38 +61 @@
+-      Complex.normSq (v i))*dotC (v i) (b i) := by
++      Complex.normSq (v i)) * dotC (v i) (b i) := by
+@@ -43 +66,2 @@
+-def scale (t : ℝ) (u : S → ℂ) := fun i => (t:ℂ)*u i
++/-- Pointwise multiplication of a complex field by a real perturbation parameter. -/
++def scale (t : ℝ) (u : S → ℂ) := fun i => (t : ℂ) * u i
+@@ -61,0 +86 @@
++/-- Linearization of the bond-energy first variation in the transverse amplitudes. -/
+@@ -63 +88 @@
+-  e.weight/361 * dotC (jump (area r p u v) e) (jump (area r p a b) e) +
++  e.weight / 361 * dotC (jump (area r p u v) e) (jump (area r p a b) e) +
+--- a/LeanPool/C19OpticalMetric/Wave.lean
++++ b/LeanPool/C19OpticalMetric/Wave.lean
+@@ -0,0 +1,13 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/-
++Adapted from gpartin/LeanMetricDerivation at commit
++8b01b216ff3f9ea58f01e04bce61d60f05f3f103.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -2,2 +15,4 @@
+-public import LeanMetric.Branches
+-public import LeanMetric.History
++
++public import LeanPool.C19OpticalMetric.Dispersion
++
++/-! # Harmonic equations after removal of the carrier phases -/
+@@ -11,2 +26,2 @@
+-theorem undo (c a w x : ℂ) (hc : unit c) (h : star c * x = a*w) :
+-    x = c*a*w := by
++theorem undo (c a w x : ℂ) (hc : unit c) (h : star c * x = a * w) :
++    x = c * a * w := by
+@@ -16 +30,0 @@
+-set_option maxHeartbeats 800000 in
+@@ -21,9 +35,6 @@
+-    (ea : a * (circle x * U) = 2*U - star a * (star (circle x)*U) +
+-      (h:ℂ)^2 * (-(massA r p:ℂ)*U - L*((m11 p:ℂ)*U - mix r p*V)))
+-    (eb : b * (circle x * V) = 2*V - star b * (star (circle x)*V) +
+-      (h:ℂ)^2 * (-(massB r p:ℂ)*V - L*((m22 r:ℂ)*V - mix r p*U))) :
+-    let out := step h G (fun _ => a^(n+1)*r) (fun _ => b^(n+1)*p)
+-      (fun j => a^n*(star (circle x)*U*f j)) (fun j => b^n*(star (circle x)*V*f j))
+-      (fun j => a^(n+1)*(U*f j)) (fun j => b^(n+1)*(V*f j))
+-    out.chi i 0 = a^(n+2)*(circle x*U*f i) ∧
+-    out.psi i 0 = b^(n+2)*(circle x*V*f i) := by
++    (rows : CoupledRows a b U V r p x h L) :
++    let out := step h G (fun _ => a ^ (n + 1) * r) (fun _ => b ^ (n + 1) * p)
++      (fun j => a ^ n * (star (circle x) * U * f j)) (fun j => b ^ n * (star (circle x) * V * f j))
++      (fun j => a ^ (n + 1) * (U * f j)) (fun j => b ^ (n + 1) * (V * f j))
++    out.chi i 0 = a ^ (n + 2) * (circle x * U * f i) ∧
++    out.psi i 0 = b ^ (n + 2) * (circle x * V * f i) := by
+@@ -30,0 +42,2 @@
++  unfold CoupledRows RotatingRow at rows
++  obtain ⟨ea, eb⟩ := rows

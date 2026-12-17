@@ -6,6 +6,24 @@ module
 public import LeanMetric.OpticalBridge
 
 @[expose] public section
+namespace LeanMetric
+open LeanGauge LeanDirac
+noncomputable section
+
+/-- One step of a rotating field at phase increment `x`, with load `m`,
+diagonal coefficient `d`, and coupling coefficient `c`. -/
+def RotatingRow (a U V : ℂ) (x h L m d c : ℝ) : Prop :=
+  a * (circle x * U) = 2 * U - star a * (star (circle x) * U) +
+    (h : ℂ) ^ 2 * (-(m : ℂ) * U - L * ((d : ℂ) * U - c * V))
+
+/-- The regulator and matter rows at a common spatial eigenvalue and phase increment. -/
+def CoupledRows (a b U V : ℂ) (r p x h L : ℝ) : Prop :=
+  RotatingRow a U V x h L (massA r p) (m11 p) (mix r p) ∧
+    RotatingRow b V U x h L (massB r p) (m22 r) (mix r p)
+
+end
+end LeanMetric
+
 namespace LeanMetric.LocalTensor
 open LeanDirac LeanGauge Filter Topology LeanMetric.Interval
 noncomputable section
