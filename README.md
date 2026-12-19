@@ -27,8 +27,49 @@ lake env lean Audit.lean
 lake env lean Review.lean
 ```
 
-The last two commands audit the environment and test boundary cases. The compiled library imports only the 37 modules in the proof closure of `LeanMetric.OpticalBridge`. The audit allows only the standard Lean foundations `propext`, `Classical.choice` and `Quot.sound`.
+The last two commands audit the environment and test boundary cases. The environment audit visits the production modules imported by `LeanMetric`, including the measurement extensions below. The audit allows only the standard Lean foundations `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Source and attribution
 
 The [V3.7 substrate action](https://github.com/gpartin/LeanDiracDerivation/blob/88320fa6e5e5be5f8333c09e674867fc4c8947a1/LeanDirac/SubstrateAction.lean) comes through the pinned [LeanGaugeDerivation](https://github.com/gpartin/LeanGaugeDerivation/tree/4a767cd083b7b983f7473f0bc54ae13b73ea259c) dependency. This package's v1.0.0 version describes the optical result. The code is MIT licensed. See [audit attribution](AUDIT-LICENSE). Greg D. Partin directed the research. OpenAI Codex wrote and checked the Lean proofs and assisted with exposition.
+
+## Material measurements after v1
+
+[MaterialClock](LeanMetric/MaterialClock.lean) derives the radius scale on the exact uniform orbit with nonzero material amplitude and known nonzero sampling step h. From adjacent longitudinal Psi samples x and y take
+
+    sqrt(2 (1 - Re(y/x)) / h^2 - |x|^2) / 19.
+
+The result is |r|/19 at each site and interval. The step and the amplitude units are calibration inputs. On a single transverse mode in the linearized rows, the ratio of the transverse and longitudinal phase advances gives the relative phase factor. This cancels the shared phase convention. It does not resolve a phase alias, construct a return pulse or establish this calibration during a nonlinear signal. The ranging experiment remains open.
+
+## What a network of clocks can determine
+
+[Timing](LeanMetric/Synchronization.lean) treats leg times on a complete
+station network with additive travel times. Two tables agree on all closed
+trips precisely when they differ by station clock offsets. Two-leg returns
+and triangles through one station suffice to construct the offsets.
+A convention with equal outbound and inbound times exists exactly when all
+those triangles take the same time in both directions. This algebra does
+not select a synchronization or guarantee positive times for arbitrary
+offsets. The two-station proof explicitly enforces positivity.
+
+For the chosen outer mode, a common limiting squared speed and a measured
+total return time following the stated travel law imply the same limiting
+ruler along every fixed unit direction. This uses the C19 spatial refinement
+theorem. Propagation of actual return pulses remains a separate obligation.
+
+## When the samples are reliable
+
+[PacketReadout](LeanMetric/PacketReadout.lean) bounds the transverse
+phase-factor error by a weighted mode spread plus the two sample errors,
+divided by the magnitude of the combined initial reading. Near cancellation,
+two nearly equal complex factors can still give a finite error. The algebraic
+example makes no assumption that these factors are unit-modulus modes.
+
+For the longitudinal clock, subtract the expected next sample and divide
+by the current sample and the squared step. Twice the real part of that
+residual enters the squared-radius estimate with a minus sign. Convergence
+of the measured amplitude and vanishing real residual suffice. Even a
+sample error that vanishes quadratically in the step can leave a fixed
+radius bias. This is an exact sensitivity example for the estimator.
+Actual boundary returns and nonlinear distortions still need bounds from
+the field evolution before these tests certify an experiment.
