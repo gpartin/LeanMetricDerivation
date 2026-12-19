@@ -33,3 +33,9 @@ example : form (metric 1 (Interval.fast 1 0)) 1 0 0 1 = 0 := by
 #print axioms LeanMetric.LocalTensor.clock_identity
 #print axioms LeanMetric.LocalTensor.clock_limit
 #print axioms LeanMetric.LocalTensor.quadratic_bias
+#print axioms LeanMetric.Echo.localOnly
+#print axioms LeanMetric.Echo.reflected
+#print axioms LeanMetric.Echo.gain_pos
+#print axioms LeanMetric.Echo.clock_return
+#print axioms LeanMetric.Echo.twoLegs
+#print axioms LeanMetric.Echo.allowed
