@@ -18,3 +18,7 @@ example : form (metric 1 (Interval.fast 1 0)) 1 0 0 1 = 0 := by
   rw [vacuum]; norm_num
 
 #print axioms LeanMetric.LocalTensor.speedLimitEventually
+
+#print axioms LeanMetric.LocalTensor.recover_radius
+#print axioms LeanMetric.LocalTensor.clock_on_orbit
+#print axioms LeanMetric.LocalTensor.visible_row

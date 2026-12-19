@@ -32,3 +32,11 @@ The last two commands audit the environment and test boundary cases. The compile
 ## Source and attribution
 
 The [V3.7 substrate action](https://github.com/gpartin/LeanDiracDerivation/blob/88320fa6e5e5be5f8333c09e674867fc4c8947a1/LeanDirac/SubstrateAction.lean) comes through the pinned [LeanGaugeDerivation](https://github.com/gpartin/LeanGaugeDerivation/tree/4a767cd083b7b983f7473f0bc54ae13b73ea259c) dependency. This package's v1.0.0 version describes the optical result. The code is MIT licensed. See [audit attribution](AUDIT-LICENSE). Greg D. Partin directed the research. OpenAI Codex wrote and checked the Lean proofs and assisted with exposition.
+
+## Material measurements after v1
+
+[MaterialClock](LeanMetric/MaterialClock.lean) derives the radius scale on the exact uniform orbit with nonzero material amplitude and known nonzero sampling step h. From adjacent longitudinal Psi samples x and y take
+
+    sqrt(2 (1 - Re(y/x)) / h^2 - |x|^2) / 19.
+
+The result is |r|/19 at each site and interval. The step and the amplitude units are calibration inputs. On a single transverse mode in the linearized rows, the ratio of the transverse and longitudinal phase advances gives the relative phase factor. This cancels the shared phase convention. It does not resolve a phase alias, construct a return pulse or establish this calibration during a nonlinear signal. The ranging experiment remains open.
