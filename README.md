@@ -73,3 +73,25 @@ sample error that vanishes quadratically in the step can leave a fixed
 radius bias. This is an exact sensitivity example for the estimator.
 Actual boundary returns and nonlinear distortions still need bounds from
 the field evolution before these tests certify an experiment.
+
+## A local return on the clock trajectory
+
+[Echo](LeanMetric/Echo.lean) uses the exact coupled update twice. A transverse
+disturbance at a single site initially points along the same field ratio as
+the rotating background. Reversal fixes the previous launch layer so that
+the transverse signal at the source vanishes at the next layer. `localOnly`
+checks both initial layers outside the source against the unperturbed orbit.
+There are no later adjustments.
+
+At that next layer a distinct neighbor receives a nonzero transverse chi
+signal. One layer later, add the known launch value to the source reading
+to remove the centered update's local memory term. The remainder is nonzero.
+`reflected` computes its magnitude and phase, including all two-bond return
+paths and the area response. The longitudinal Psi samples still give the
+same clock calibration on the outgoing interval at the neighbor and the
+return interval at the source. Radius 19, material amplitude 1 and step
+1/19 meet the clock conditions.
+
+This is a local return through the medium. It does not resolve a particular
+reflector, identify a Maxwell packet, or measure an optical range. The prepared
+launch selects a timing pattern. The nonzero return follows from the forces.
