@@ -22,3 +22,14 @@ example : form (metric 1 (Interval.fast 1 0)) 1 0 0 1 = 0 := by
 #print axioms LeanMetric.LocalTensor.recover_radius
 #print axioms LeanMetric.LocalTensor.clock_on_orbit
 #print axioms LeanMetric.LocalTensor.visible_row
+
+#print axioms LeanMetric.Timing.all_returns
+#print axioms LeanMetric.Timing.reciprocal_iff
+#print axioms LeanMetric.Timing.split_radar
+#print axioms LeanMetric.Timing.c19_radar
+#print axioms LeanMetric.LocalTensor.packet_bound
+#print axioms LeanMetric.LocalTensor.packet_limit
+#print axioms LeanMetric.LocalTensor.cancellation
+#print axioms LeanMetric.LocalTensor.clock_identity
+#print axioms LeanMetric.LocalTensor.clock_limit
+#print axioms LeanMetric.LocalTensor.quadratic_bias
