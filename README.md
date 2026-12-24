@@ -16,6 +16,14 @@ Write r and p for the aligned background amplitudes of χ and Ψ, and put x = r�
 
 The choice of the outer characteristic for ranging, the radius clock and the isotropic frame are explicit inputs. The spatial coefficient equals the smaller root, but that branch is not null for g. The vacuum limit is the flat interval in the chosen units. The construction concerns a homogeneous transverse symbol under refinement. It does not identify a detector, prove a universal metric, or derive gravity for massive bodies.
 
+## Operational stress/clock bridge
+
+`LeanMetric/OperationalBridge.lean` provides a typed consumer interface for a
+positive clock scale and positive outer-cone scale obtained from internal
+readouts. The existing uniqueness theorem then fixes the compatible symmetric
+tensor and its signature. This consumes measured inputs without inserting a
+continuum metric register or claiming universal GR closure.
+
 ## Check it locally
 
 Install Lean via elan and use the pinned toolchain and Lake manifest.
