@@ -5,8 +5,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/LeanGaugeDerivation.git",
-      "rev": "f6de20bd2b62e6c4960f279b0f2e3745242ec32e",
-      "inputRev": "f6de20bd2b62e6c4960f279b0f2e3745242ec32e",
+      "rev": "391a88eec98b864e2fa1b02ad057493bd35c94fd",
+      "inputRev": "391a88eec98b864e2fa1b02ad057493bd35c94fd",
       "subDir": null,
       "scope": "",
       "inherited": false,
@@ -17,8 +17,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/LeanDiracDerivation.git",
-      "rev": "ea8060a4994a36c8b0f7c457f859759a680bc1de",
-      "inputRev": "ea8060a4994a36c8b0f7c457f859759a680bc1de",
+      "rev": "75718806f18c53429acbafd907627b794a8ea7ce",
+      "inputRev": "75718806f18c53429acbafd907627b794a8ea7ce",
       "subDir": null,
       "scope": "",
       "inherited": true,
@@ -29,8 +29,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/C19Core.git",
-      "rev": "256162ba4119650411258c4776638458ad21a481",
-      "inputRev": "256162ba4119650411258c4776638458ad21a481",
+      "rev": "08d4e14fc0b26857a08f631224cb58794a5abeae",
+      "inputRev": "08d4e14fc0b26857a08f631224cb58794a5abeae",
       "subDir": null,
       "scope": "",
       "inherited": true,
