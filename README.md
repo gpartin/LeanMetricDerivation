@@ -1,5 +1,13 @@
 # A χ-regulated local optical metric on the C19 lattice
 
+## Research paper
+
+Greg D. Partin (2026). *A χ-regulated local optical metric on the C19 lattice*, version 1.0.0. Zenodo. [DOI 10.5281/zenodo.25305648](https://doi.org/10.5281/zenodo.25305648). [Download paper (PDF)](paper/C19-Optical-Metric-v1.pdf).
+
+The paper records v1.0.0 at upstream commit 8b01b216ff3f9ea58f01e04bce61d60f05f3f103, merged into the existing Dirac project by [LeanPool PR #1393](https://github.com/LeanPool/lean-pool/pull/1393). Later measurement extensions retain their separate assumptions.
+
+The archived paper is reproduced unchanged under its [paper-specific license](paper/NOTICE.md). The repository code retains its own license.
+
 **LeanMetricDerivation v1.0.0 · Emergent Physics Lab · Greg D. Partin**
 
 How much local geometry can an observer recover from a clock and a wave? In a specified frame the outer transverse characteristic fixes a cone. The radius clock fixes its scale. Together they determine one symmetric four-dimensional tensor.

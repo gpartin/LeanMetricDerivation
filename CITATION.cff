@@ -10,3 +10,14 @@ repository-code: "https://github.com/gpartin/LeanMetricDerivation"
 keywords:
   - "Lean 4"
   - "formal verification"
+preferred-citation:
+  type: report
+  title: A χ-regulated local optical metric on the C19 lattice
+  authors:
+  - family-names: Partin
+    given-names: Greg D.
+    orcid: https://orcid.org/0009-0004-0327-6528
+  year: 2026
+  doi: 10.5281/zenodo.25305648
+  url: https://doi.org/10.5281/zenodo.25305648
+  version: 1.0.0
