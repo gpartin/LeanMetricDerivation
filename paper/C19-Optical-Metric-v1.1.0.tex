@@ -1,0 +1,264 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.76in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[expansion=false]{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\title{\textbf{A \(\chi\)-regulated local optical metric on the C19 lattice}\\[3pt]\large Material clock reconstruction, conditional radar ranging and an exact local return}
+\author{Greg D. Partin\\Emergent Physics Lab\\ORCID \href{https://orcid.org/0009-0004-0327-6528}{0009-0004-0327-6528}}
+\date{25 December 2026 \quad Research preprint, version 1.1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive a calibrated local optical metric on a reciprocal two-field C19 lattice. On an aligned homogeneous rotating background the transverse stiffness has two principal characteristics. Prescribing the radius clock and the isotropic outer characteristic uniquely fixes a symmetric tensor with spatial coefficient equal to the smaller squared-speed root. We retain the machine-checked existence of coupled symbol amplitudes near the outer root under refinement and the flat vacuum limit. This revision adds four groups of formal results integrated in LeanPool: an exact two-sample material radius reconstruction on the specified orbit; a characterization of additive timing ambiguity and a direction-independent radar limit under explicit speed and return-time hypotheses; finite-packet readout conditioning and clock-residual counterexamples; and a two-update local return from a prepared transverse disturbance with intact material clock readings. These results make the original calibration more operational but do not establish actual optical return-pulse ranging, selection of the outer mode by a detector, propagation through varying backgrounds, or universal free fall. All claimed formal results are tied to immutable Lean source revisions.
+\end{abstract}
+\section{Version history and scope}
+Version 1.0.0 \cite{original} established the homogeneous symbol, rotating background, speed limits, tensor uniqueness and vacuum limit. Version 1.1.0 retains those conclusions and adds the subsequent \texttt{MaterialClock}, \texttt{Synchronization}, \texttt{PacketReadout}, and \texttt{Echo} modules accepted in LeanPool PR \#1443 \cite{pr1443}. This is a substantive extension of the measurement and calibration results, not a new ruling about the physical validity of the underlying theory. The earlier paper remains the archival account of its original source revision.
+
+The central result remains
+\begin{equation}
+ds^2=-x\,dt^2+\ell(dX_1^2+dX_2^2+dX_3^2),\quad
+x=\frac{r^2}{361},\quad \ell=\frac{x}{f},
+\label{eq:metric}
+\end{equation}
+where $r$ is the homogeneous regulator amplitude and $f$ is the larger squared characteristic speed in vacuum-normalized units. The reconstructed metric is local to the stated calibration. The new material clock theorem derives a particular radius estimator from samples of the other native field; it does not prove every physical clock must implement that estimator.
+\section{The reciprocal native action and transverse stiffness}
+Let $\Psi_i,\chi_i\in\C^3$, where the site set is a reciprocal cubic lattice. Let the six axis offsets have weight 2 and the twelve face-diagonal offsets weight 1; the C19 stencil includes these eighteen neighbors and the center. Both orientations enter each bond sum. Take $\chi_0=19$ and equal native kinetic weights. With $\rho_{\Psi,i}=\norm{\Psi_i}^2$, $\rho_{\chi,i}=\norm{\chi_i}^2$ and $W_i=\chi_i\wedge\Psi_i$, the potential on a finite reciprocal lattice is
+\begin{align}
+V={}&\sum_i\left[\frac{(\rho_{\chi,i}-361)^6}{4\cdot19^8}
++\frac{\rho_{\chi,i}\rho_{\Psi,i}}2+\frac{\rho_{\Psi,i}^2}4\right]\nonumber\\
+&+\sum_{i,d}\frac{w_d}2\left(\norm{\chi_{i+d}-\chi_i}^2+
+\frac{\norm{W_{i+d}-W_i}^2}{361}\right).
+\label{eq:action}
+\end{align}
+The kinetic term is half the sum of both squared velocities and the gradient acts on the real and imaginary coordinates. In the vector identification of exterior area put $G_i=\sum_d w_d(W_i-W_{i+d})$ and $H_i=\sum_d w_d(\chi_i-\chi_{i+d})$. The two acceleration rows are
+\begin{align}
+a_{\Psi,i}&=-(\rho_{\Psi,i}+\rho_{\chi,i})\Psi_i-\frac{2}{361}(G_i\times\chi_i^*),\\
+a_{\chi,i}&=-\left[\rho_{\Psi,i}+\frac{3(\rho_{\chi,i}-361)^5}{19^8}\right]\chi_i
+-\frac{2}{361}(\Psi_i^*\times G_i)-2H_i .
+\end{align}
+The star denotes componentwise complex conjugation. The synchronous centered update is $q^{n+1}=2q^n-q^{n-1}+h^2a(q^n)$ for $q=(\Psi,\chi)$ and nonzero time step $h$. This is the same action as the earlier work \cite{currents}, not an added continuum metric equation.
+
+On an aligned background choose real amplitudes $r,p$ of $\chi,\Psi$ in one common longitudinal component. For a test bond of weight $w$, let $u,v$ be real transverse regulator and matter jumps, each dressed by the phase of its own field. The independent phases cancel from the squared area. The exact bond energy contribution and kinetic response are
+\begin{equation}
+V_{\mathrm{bond}}=\frac w2\left[u^2+\frac{(pu-rv)^2}{361}\right],
+\qquad
+K=\frac{\dot u^2+\dot v^2}{2}.
+\end{equation}
+With $x=r^2/361$, $z=p^2/361$, the normalized stiffness and its characteristic equation are
+\begin{equation}
+D=\begin{pmatrix}1+z&-rp/361\\-rp/361&x\end{pmatrix},
+\qquad
+P(s)=\det(D-sI)=(s-1)(s-x)-zs.
+\end{equation}
+For nonzero $r,p$, the determinant is positive at zero and negative at one. The leading coefficient is one. The two roots satisfy
+\begin{equation}
+ f=\frac{1+x+z+\sqrt{(1+x+z)^2-4x}}{2},
+ \qquad \ell=\frac{x}{f},\qquad 0<\ell<1<f .
+\label{eq:roots}
+\end{equation}
+The product law gives the eventual spatial coefficient. The interpretation as characteristic speed requires the centered phase dynamics and refinement described next.
+\section{Admissible exact background and coupled symbol}
+The on-site homogeneous loads on the regulator and matter are
+\begin{equation}
+M_\chi=3(r^2-361)^5/19^8+p^2,\qquad M_\Psi=r^2+p^2.
+\end{equation}
+For a real load $M$ and $h>0$, define the carrier
+\begin{equation}
+c_M=1-\frac{h^2M}{2}+ih\sqrt{M(1-h^2M/4)} .
+\label{eq:rotor}
+\end{equation}
+Require $M(1-h^2M/4)\ge0$ for each of $M_\chi,M_\Psi$. Then the carrier has unit norm and $c_M+\bar c_M=2-h^2M$. The aligned fields rotating by these two factors obey the native centered update at each site and layer. Nonnegative loads make the carrier admissible for sufficiently small positive steps. The statement is not automatic from the algebraic split: $r=p=1$ makes $M_\chi<0$, while $r=19,p=1$ gives positive loads.
+
+For a common spatial symbol $L$ and modulation phase $\theta$ per step, define the centered rotating coefficient
+\[
+S(c,\theta)=2\bigl[\operatorname{Re}(c)(1-\cos\theta)+\operatorname{Im}(c)\sin\theta\bigr].
+\]
+After removing each carrier phase, the linear transverse rows have matrix
+\begin{equation}
+\begin{pmatrix}\alpha&q\\q&\beta\end{pmatrix}
+\binom U V=0,\quad
+\alpha=S(c_{M_\chi},\theta)-h^2L(1+z),\quad
+\beta=S(c_{M_\Psi},\theta)-h^2Lx,\quad
+q=h^2Lrp/361.
+\end{equation}
+A determinant zero with $q\ne0$ gives $\alpha\ne0$, and $U=q,V=-\alpha$ provides both nonzero complex row amplitudes. The result establishes amplitude existence at a symbol, not population of an actual finite-box mode.
+
+\section{From normalized lattice symbols to the optical tensor}
+For fixed unit spatial direction $n$, set
+\[
+R(a)=2\sum_d w_d(1-\cos(an\cdot d))=a^2 Z(a),\qquad Z(a)\longrightarrow12.
+\]
+The diagonal second moment is 12, with 4 from axis offsets and 8 from diagonal offsets. Reflection cancels mixed moments. The raw symbol is bounded; the normalized refinement is explicit:
+\begin{equation}
+\Delta=ae\sqrt{Z(a)/12},\qquad L=\frac{R(a)}{12\Delta^2}=\frac1{e^2},
+\qquad h=Te,\quad\theta=Ty .
+\label{eq:zoom}
+\end{equation}
+Here $a,e,T$ tend to zero along the specified positive refinement. The normalized coordinate squared speed is
+\[
+\left(\frac{\theta/h}{a/\Delta}\right)^2
+=y^2\,\frac{Z(a)}{12}.
+\]
+The use of 12 fixes the vacuum speed convention and need not yield identical meshes in different directions at each finite step.
+
+After division by $T^4$, the coupled determinant extends continuously to $P(y^2)$ at $T=e=0$. For any fixed bracket $\ell<d_-<f<d_+$, the limiting polynomial takes opposite signs at $d_-,d_+$. The intermediate value argument and nonzero amplitude construction show that sufficiently fine symbols admit coupled rows with squared modulation inside the bracket. The archived proof therefore supplies symbol-level realization and, under convergence of $y^2$, the limiting squared coordinate speed. The revised supporting result \texttt{speedLimitEventually} requires only eventual nonzero $a,e,T$ for the conversion with $a\to0$; it does not establish convergence of arbitrary actual wave packets.
+
+Choose the radius clock $d\tau=\sqrt{x}\,dt$ and the full isotropic outer cone $\norm{u}^2=ft^2$ in the specified frame. A real symmetric four-by-four tensor $g$ with $g_{00}=-x$ that vanishes on every such null vector has, from the axis tests with both signs,
+\[
+0=-x+fg_{ii}\pm2\sqrt f\,g_{0i}.
+\]
+The mixed time-space entries vanish and $g_{ii}=x/f$. Testing all pairs of axis directions forces the spatial cross terms to vanish. Thus
+\begin{equation}
+g=\operatorname{diag}(-x,\ell,\ell,\ell),\qquad
+g^{-1}=\operatorname{diag}(-1/x,1/\ell,1/\ell,1/\ell).
+\end{equation}
+The tensor has one negative and three positive entries and the displayed inverse is two-sided. Substituting the inner characteristic gives $t^2(-x+\ell^2)<0$ for $t\ne0$, so it is not also null. As $(x,z)\to(1,0)$, the roots coalesce at 1 and the interval approaches the flat one. A later typed owner-repository interface simply consumes positive fitted clock and cone data to invoke this same uniqueness result; it supplies no further physical calibration.
+\section{New: an exact radius readout from material samples}
+The first edition stipulated the radius clock. The accepted extension obtains its numerical scale from two successive longitudinal matter samples on the same exact rotating orbit. Let $X,Y\in\C$ denote such samples, and assume $p\ne0$, $h\ne0$ and both admissible carriers. Define
+\begin{equation}
+\mathcal C_h(X,Y)=\frac1{19}\sqrt{\frac{2(1-\operatorname{Re}(Y/X))}{h^2}-\norm X^2}.
+\label{eq:readclock}
+\end{equation}
+For $X=cp$, $Y=c_{M_\Psi}cp$ and unit $c$, one has $\norm X^2=p^2$ and $\operatorname{Re}(Y/X)=1-h^2(r^2+p^2)/2$. Substitution gives exactly
+\begin{equation}
+\mathcal C_h(X,Y)=\frac{|r|}{19}=\sqrt x .
+\end{equation}
+The formal theorem \texttt{clock\_on\_orbit} proves this at every location and every adjacent interval of the freely evolving uniform orbit on the specified finite C19 lattice. The nonzero matter component and known sampling interval are essential. This is a two-layer material reconstruction, not an independently calibrated SI clock.
+
+For a nonzero transverse material amplitude $V$ in a single admitted coupled linear symbol, let the transverse adjacent readings be $v,w$ and longitudinal ones $X,Y$. Then $\operatorname{readPhase}(X,Y,v,w)=wX/(vY)$ removes the common carrier and yields $e^{i\theta}$. The theorem \texttt{visible\_row} includes nonzero coupled amplitudes. It does not resolve phase-branch aliases and does not select a physical detector.
+
+\section{New: what round-trip timing determines}
+Let $t_{ij}$ be an additive real leg-time table for a complete network of stations. Resetting clock origins by $\gamma_i$ changes it to
+\[
+t'_{ij}=t_{ij}+\gamma_j-\gamma_i.
+\]
+The offsets telescope around every closed trip. Conversely, if two tables give the same closed-trip times, two-leg returns and triangles through any chosen reference station $s$ suffice to recover the gauge relation: setting $\gamma_i=t'_{si}-t_{si}$ and subtracting the pair and triangle equalities gives $t'_{ij}=t_{ij}+\gamma_j-\gamma_i$. This is the exact network statement \texttt{all\_returns}. There exists a reciprocal representative with $t'_{ij}=t'_{ji}$ if and only if each triangle through $s$ has equal time in both directions. It is a statement about additive timing tables, not a derived one-way synchronization convention. Generic offsets need not preserve positivity.
+
+For a baseline $d>0$ and positive parameters $x,z$, let $D=d/\sqrt f$. Positive leg times $D+\epsilon,D-\epsilon$ with $|\epsilon|<D$ return the same calibrated range
+\[
+\mathcal R=\frac{\sqrt x}{2}\bigl[(D+\epsilon)+(D-\epsilon)\bigr]=\sqrt{\frac{x}{f}}\,d.
+\]
+Equal one-way times hold only at $\epsilon=0$; the round-trip range cannot distinguish the other positive splits.
+
+The accepted headline \texttt{LeanMetric.Timing.c19\_radar} upgrades this identity to a limit. For a fixed unit direction, take $a_j\to0$, eventual nonzero $a_j,e_j,T_j$ and $y_j^2\to f$. Put
+\[
+v_j=\left(\frac{T_j y_j/(T_j e_j)}{a_j/\Delta_j}\right)^2.
+\]
+Assume explicitly that the observed leg times $o_j,b_j$ eventually obey
+\begin{equation}
+o_j+b_j=\frac{2d}{\sqrt{v_j}}.
+\label{eq:timing}
+\end{equation}
+The proved speed limit gives $v_j\to f>0$, so by continuity
+\begin{equation}
+\left(\frac{\sqrt x(o_j+b_j)}{2d}\right)^2\longrightarrow\frac{x}{f}=\ell .
+\label{eq:radar}
+\end{equation}
+Since the eventual total is nonnegative, the unsquared ratio tends to $\sqrt\ell$. The same limiting ruler holds along every fixed unit direction provided each experiment meets the hypotheses; a single direction-independent finite-mesh propagation law is not established. In particular \eqref{eq:timing} is an assumption about actual timing, not a theorem on pulse propagation. The original tensor coefficient is therefore recovered under precise operational conditions.
+
+\section{New: sample conditioning and necessary error control}
+The revision also specifies how imperfect samples can obstruct the readout. For a finite list of material amplitudes $w_j\in\C$, phase factors $z_j\in\C$, and initial/final relative errors $u,v$, define the carrier-removed combined phase reading
+\[
+F=\frac{\sum_j z_jw_j+v}{\sum_j w_j+u}.
+\]
+Provided the longitudinal samples and the denominator are nonzero, \texttt{packet\_bound} proves, for a desired factor $L\in\C$,
+\begin{equation}
+\norm{F-L}\le
+\frac{\sum_j\norm{z_j-L}\norm{w_j}+\norm v+\norm L\norm u}
+{\norm{\sum_jw_j+u}}.
+\label{eq:packet}
+\end{equation}
+The identity comes from subtracting $L$ under the same denominator and using the triangle inequality. The bound implies convergence when its right side tends to zero. For $w_1=1,w_2=\epsilon-1,z_1=L+\epsilon,z_2=L$, $u=v=0$, and $\epsilon\ne0$, one instead obtains $F=L+1$, even as both factors tend to $L$. This example is at the algebraic sample level and does not presume the factors are admissible unit-modulus modes or arise dynamically from the lattice. It demonstrates why a small phase spread alone is insufficient near destructive interference.
+
+For the clock estimator use the scaled complex residual
+\begin{equation}
+\delta=\frac{Y-c_{M_\Psi}X}{h^2X}.
+\end{equation}
+The exact transfer identity is
+\begin{equation}
+\mathcal C_h(X,Y)=\frac1{19}
+\sqrt{r^2+p^2-\norm X^2-2\operatorname{Re}\delta}.
+\label{eq:residual}
+\end{equation}
+Here the nonzero $h,X$ and real square-root convention are inherited from the formal definition. If $\norm X^2\to p^2$ and $\operatorname{Re}\delta\to0$ along eventually nonzero samples and time steps, the estimator tends to $|r|/19$. An $O(h^2)$ sample perturbation is not sufficient by itself: with $X=p\ne0$ and $Y=c_{M_\Psi}p+h^2p\,d_0$ for fixed real $d_0$, the estimator equals $\sqrt{r^2-2d_0}/19$ (in Lean's nonnegative square-root convention), while the absolute perturbation is $h^2|p||d_0|$. In particular $0<2d_0<r^2$ gives a nonzero fixed scale bias in a positive radicand even as $h\to0$. This is a sensitivity result. A real experiment still needs dynamical bounds ensuring the sample errors satisfy \eqref{eq:packet} and \eqref{eq:residual}.
+\section{New: exact local return with intact clock readings}
+The native centered step is reversible in its two input layers. The extension uses that fact to prepare a localized transverse disturbance against the aligned rotating orbit. Let $s$ be a source site with at least one distinct neighbor. Use reciprocal geometry on a finite C19 lattice, nonzero $r,p,h$, admissible carriers, and a nonzero complex launch multiplier $\zeta$. Let the source transverse coordinates in the launch layer be $r\zeta,p\zeta$, with all other sites unperturbed. They have the same field ratio as the homogeneous background. Define
+\[
+\lambda(i)=
+\begin{cases}
+0,&i=s,\\
+2\sum_{d:\operatorname{nbr}(i,d)=s}w_d,&i\ne s,
+\end{cases}
+\qquad
+G_s=2\sum_d w_d\lambda(\operatorname{nbr}(s,d)).
+\]
+Reciprocity and positive weights give $G_s>0$ if a distinct neighbor exists. At a prescribed next layer choose the transverse matter component zero everywhere and transverse regulator component $\lambda(i)h^2r\zeta$. The earlier layer is calculated by reversal from the launch and prescribed next layer, rather than altered during the run. The theorem \texttt{localOnly} proves both input layers agree with the unperturbed underlying rotating history off the source. Hence subsequent evolution involves two applications of the native step only.
+
+Write $a,b,c$ for the launch, outgoing and returned layers. The transverse regulator component at a distinct neighbor is zero in $a$ and nonzero in $b$; it is zero at the source in $b$. In the returned layer,
+\begin{equation}
+c_{\chi,\perp}(s)+a_{\chi,\perp}(s)
+=h^4 G_s r\zeta\left(1+\frac{\norm{c_{M_\Psi}p}^2}{361}\right).
+\label{eq:echo}
+\end{equation}
+The left hand side cancels the centered recurrence's known local memory. The right hand side is nonzero and accounts for all two-bond returns plus the native area response. The supporting \texttt{clock\_return} and \texttt{twoLegs} theorems establish that longitudinal material samples recover $|r|/19$ for both the launch--outgoing interval at that neighbor and the outgoing--return interval at the source. The explicit example $r=19,p=1,h=1/19$ meets admissibility. The return is therefore from native forces, not a post-step correction.
+
+This is a local return experiment, not a reflection from a selected mirror. It does not construct an optical packet, isolate a chosen round-trip path, infer a metric distance or discharge \eqref{eq:timing}. The initial previous layer is deliberately prepared through reversal. These limitations are important when relating exact local dynamics to the conditional radar theorem.
+
+\section{Formal record, limits and reproducibility}
+The accepted revisions and their immutable sources are:
+\begin{itemize}
+\item PR \#1393 \cite{pr1393}: original optical port, upstream \mbox{\texttt{8b01b216ff3f9ea58f01e04bce61d60f05f3f103}}.
+\item PR \#1396 \cite{pr1396}: reorganized optical proof within the existing Dirac card.
+\item PR \#1443 \cite{pr1443}: measurement extension, upstream \mbox{\texttt{78c2e905633ab54fa332d88a42b35d6fb9e3e9d6}}; LeanPool merge \mbox{\texttt{bb5157f0f70bf326aa913a00310efc2ad77979ad}}.
+\end{itemize}
+The accepted port includes all four new modules described here. The verified project card \cite{card} records six metric headline declarations in two namespaces. In \texttt{LeanMetric.LocalTensor} they are \texttt{opticalMetric}, \texttt{rotatingBackground}, \texttt{realized}, \texttt{speedLimit}, and \texttt{vacuumLimit}. In \texttt{LeanMetric.Timing} the additional headline theorem is \texttt{c19\_radar}. The later shared-core synchronization PR \#1520 was not merged at this audit date and is not relied on for any accepted theorem claim.
+
+The revised source main snapshot \texttt{91c8d490ce3be33077278cd18466210e148ee13b} \cite{current} passed the Lean proof workflow and C19 proof discovery workflow \cite{ci}. It uses Lean 4.36.0, pinned Mathlib, Gauge, Dirac and C19Core dependencies recorded in its Lake manifest. The original edition used Lean 4.35.0-rc2. The repository's proof checks use the standard foundational allowlist \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The new paper verifies provenance and records these existing passing checks; it does not claim a fresh independent physics experiment or a new run of every proof.
+
+Reproduction from the owner snapshot:
+\begin{verbatim}
+git clone https://github.com/gpartin/LeanMetricDerivation
+cd LeanMetricDerivation
+git checkout 91c8d490ce3be33077278cd18466210e148ee13b
+lake exe cache get
+lake build
+lake env lean Audit.lean
+lake env lean Review.lean
+\end{verbatim}
+The accompanying source contains the exact normalized and unnormalized formulas, including all derivative, nonzero, and admissibility hypotheses. Selected extended declaration pointers are:
+\begin{small}
+\begin{itemize}
+\item \texttt{LeanMetric.LocalTensor.recover\_radius}, \texttt{clock\_on\_orbit}, \texttt{visible\_row};
+\item \texttt{LeanMetric.Timing.all\_returns}, \texttt{reciprocal\_iff}, \texttt{split\_radar}, \texttt{c19\_radar};
+\item \texttt{LeanMetric.LocalTensor.packet\_bound}, \texttt{packet\_limit}, \texttt{cancellation};
+\item \texttt{LeanMetric.LocalTensor.clock\_identity}, \texttt{clock\_limit}, \texttt{quadratic\_bias};
+\item \texttt{LeanMetric.Echo.localOnly}, \texttt{reflected}, \texttt{clock\_return}, \texttt{twoLegs}.
+\end{itemize}
+\end{small}
+
+\section{Interpretation and next tests}
+The extension makes the selected clock measurable from native matter samples in an exact class, and it proves what round-trip data would determine if the chosen signal satisfies the timing law. It offers an exact local two-step return as a dynamical witness, with explicit sensitivity bounds and counterexamples for the measurement chain. Neither the original nor the revised paper derives a universal metric or a massive body's spacetime trajectory. Effective wave geometries have a broader history \cite{analogue}. A localized nonlinear packet with an identified detector and reflector, controlled branch selection, an independently justified path law, and error bounds through varying backgrounds would be necessary to join the local dynamics and the limiting range into a full optical measurement. Relating this calibrated tensor to general relativity or experiment requires further work. The model units are not an SI calibration.
+
+\textbf{Research and AI disclosure.} Greg D. Partin directed the research. OpenAI Codex and AI assistants implemented and reviewed the formal proofs and assisted with this exposition. LeanPool integration establishes the formal statements under their hypotheses and source compatibility, not independent physics peer review. The source repository retains its original license notices and credits. \copyright\ 2026 Greg D. Partin. This preprint and its source are licensed under CC BY-NC-ND 4.0; code licenses are separate.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{original} G. D. Partin, \emph{A \(\chi\)-regulated local optical metric on the C19 lattice}, version 1.0.0 (2026), \href{https://doi.org/10.5281/zenodo.25305648}{DOI 10.5281/zenodo.25305648}.
+\bibitem{currents} G. D. Partin, \emph{Two conserved currents on the C19 lattice: Matter phase and the effective Maxwell source} (2026), \href{https://doi.org/10.5281/zenodo.25253249}{DOI 10.5281/zenodo.25253249}.
+\bibitem{analogue} C. Barcel\'o, S. Liberati and M. Visser, \emph{Analogue Gravity}, \href{https://arxiv.org/abs/gr-qc/0505065}{arXiv:gr-qc/0505065}.
+\bibitem{pr1393} LeanPool, \emph{Extend LatticeDiracDerivation with a calibrated C19 optical metric and coupled wave amplitudes}, \href{https://github.com/LeanPool/lean-pool/pull/1393}{merged PR \#1393}.
+\bibitem{pr1396} LeanPool, \emph{Streamline the C19 derivations and extend the Maxwell proofs}, \href{https://github.com/LeanPool/lean-pool/pull/1396}{merged PR \#1396}.
+\bibitem{pr1443} LeanPool, \emph{Extend six C19 projects with packet limits, material readouts and action comparisons}, \href{https://github.com/LeanPool/lean-pool/pull/1443}{merged PR \#1443}; \href{https://github.com/gpartin/LeanMetricDerivation/tree/78c2e905633ab54fa332d88a42b35d6fb9e3e9d6}{upstream measurement source}.
+\bibitem{card} LeanPool, \href{https://github.com/LeanPool/lean-pool/blob/main/LeanPool/projects/lattice-dirac-derivation.yaml}{verified LatticeDiracDerivation project card}.
+\bibitem{current} G. D. Partin, \emph{LeanMetricDerivation}, \href{https://github.com/gpartin/LeanMetricDerivation/tree/91c8d490ce3be33077278cd18466210e148ee13b}{current verified source snapshot}.
+\bibitem{ci} LeanMetricDerivation, \href{https://github.com/gpartin/LeanMetricDerivation/actions/runs/51852164153}{Lean proof workflow}, \href{https://github.com/gpartin/LeanMetricDerivation/actions/runs/51852164576}{C19 proof discovery workflow}, both successful at the cited source snapshot.
+\end{thebibliography}
+\end{document}
+

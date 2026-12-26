@@ -12,12 +12,13 @@ keywords:
   - "formal verification"
 preferred-citation:
   type: report
-  title: A χ-regulated local optical metric on the C19 lattice
+  title: 'A χ-regulated local optical metric on the C19 lattice: Material clock reconstruction,
+    conditional radar ranging and an exact local return'
   authors:
   - family-names: Partin
     given-names: Greg D.
     orcid: https://orcid.org/0009-0004-0327-6528
   year: 2026
-  doi: 10.5281/zenodo.25305648
-  url: https://doi.org/10.5281/zenodo.25305648
-  version: 1.0.0
+  doi: 10.5281/zenodo.25644363
+  url: https://doi.org/10.5281/zenodo.25644363
+  version: 1.1.0

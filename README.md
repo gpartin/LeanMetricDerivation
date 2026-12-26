@@ -2,6 +2,14 @@
 
 ## Research paper
 
+Greg D. Partin (2026). *A χ-regulated local optical metric on the C19 lattice: Material clock reconstruction, conditional radar ranging and an exact local return*, version 1.1.0. [PDF](paper/C19-Optical-Metric-v1.1.0.pdf) · [LaTeX source](paper/C19-Optical-Metric-v1.1.0.tex). Zenodo. [DOI 10.5281/zenodo.25644363](https://doi.org/10.5281/zenodo.25644363).
+
+This revision adds material two-sample radius reconstruction, additive timing ambiguity and a conditional isotropic radar limit, sample-conditioning bounds and counterexamples, and an exact local two-update return under the stated prepared-state and clock assumptions. It does not establish actual optical pulse ranging, a physical detector selecting the outer mode, or massive-body motion. The measurement extension was accepted in [LeanPool PR #1443](https://github.com/LeanPool/lean-pool/pull/1443), upstream commit `78c2e905633ab54fa332d88a42b35d6fb9e3e9d6`, merged at `bb5157f0f70bf326aa913a00310efc2ad77979ad`. The verified owner source snapshot is `91c8d490ce3be33077278cd18466210e148ee13b`.
+
+All versions: [stable concept DOI 10.5281/zenodo.25305647](https://doi.org/10.5281/zenodo.25305647). Cite the specific version DOI when referring to a particular edition.
+
+### Previous edition (historical)
+
 Greg D. Partin (2026). *A χ-regulated local optical metric on the C19 lattice*, version 1.0.0. Zenodo. [DOI 10.5281/zenodo.25305648](https://doi.org/10.5281/zenodo.25305648). [Download paper (PDF)](paper/C19-Optical-Metric-v1.pdf).
 
 The paper records v1.0.0 at upstream commit 8b01b216ff3f9ea58f01e04bce61d60f05f3f103, merged into the existing Dirac project by [LeanPool PR #1393](https://github.com/LeanPool/lean-pool/pull/1393). Later measurement extensions retain their separate assumptions.
