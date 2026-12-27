@@ -119,3 +119,5 @@ return interval at the source. Radius 19, material amplitude 1 and step
 This is a local return through the medium. It does not resolve a particular
 reflector, identify a Maxwell packet, or measure an optical range. The prepared
 launch selects a timing pattern. The nonzero return follows from the forces.
+
+[Support independent mathematical research](https://emergentphysicslab.com/sponsor)
