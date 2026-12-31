@@ -6,4 +6,4 @@ package LeanMetricDerivation
 @[default_target]
 lean_lib LeanMetric
 
-require LeanGaugeDerivation from git "https://github.com/gpartin/LeanGaugeDerivation.git" @ "391a88eec98b864e2fa1b02ad057493bd35c94fd"
+require LeanGaugeDerivation from git "https://github.com/gpartin/LeanGaugeDerivation.git" @ "0b48f689787f00e81dfdaffc685d26e2f01d7b82"

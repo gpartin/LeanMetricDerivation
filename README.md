@@ -42,7 +42,7 @@ continuum metric register or claiming universal GR closure.
 
 ## Check it locally
 
-Install Lean via elan and use the pinned toolchain and Lake manifest.
+Install Lean via elan and use the active Lean 4.37.0 toolchain and Lake manifest. The archived research and edition-specific source links below retain their original pins.
 
 ```sh
 lake exe cache get
